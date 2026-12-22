@@ -7,7 +7,7 @@ const kitList=[
  ['action','动作解码','看懂 VLA 输出的动作块','粘贴一个七维向量或整段动作，查看每一维对应的位移、旋转与夹爪指令。','VLA action chunk 动作块 归一化 反归一化 denormalization 7D 夹爪 控制频率',[9,10],
  '<path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
  ['OpenVLA · 动作解码源码','https://github.com/openvla/openvla/blob/main/prismatic/extern/hf/modeling_prismatic.py'],['SmolVLA · 权重配置','https://huggingface.co/lerobot/smolvla_libero/blob/main/config.json']],
- ['agent','工具调用','调试一次 Agent 决策','让模型或自己选择下一步工具。执行前校验 JSON 和观测版本，执行后由环境独立判断结果。','LLM function calling JSON 技能白名单 状态 工具 重规划 记忆 Harness',[6,7,8],
+ ['agent','工具调用','调试一次 Agent 决策','让模型或自己选择下一步工具。执行前校验 JSON 和观测版本，执行后由环境独立判断结果。','LLM function calling JSON 技能白名单 状态 工具 重规划 记忆 Harness',[6,7,8,12],
  '<path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>',
  ['SayCan · 技能可行性','https://arxiv.org/abs/2204.01691'],['Inner Monologue · 环境反馈','https://arxiv.org/abs/2207.05608']],
  ['trace','轨迹诊断','定位任务从哪一步开始偏离','载入工坊的 MuJoCo 轨迹或本机实验日志，逐步查看真实位移、目标变化和模型耗时。','trace 轨迹 JSON MuJoCo 失败分析 日志 回放 排障 延迟 P95',[4,8,15],
@@ -26,23 +26,23 @@ const benchURL=key=>'#tools/'+key
 function benchIcon(t,i){return `<span class="benchIcon a${i}"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${t.path}</svg></span>`}
 function benchSearch(q){
  if(!q)return ''
- const hits=kitList.filter(t=>matches([t.label,t.title,t.sub,t.keywords,'学习工具'].join(' '),q))
- return hits.length?`<h3>学习工具</h3>${hits.map(t=>`<a href="${benchURL(t.key)}" class="lessonLink">${benchIcon(t,kitList.indexOf(t))}${t.label} · ${t.title}</a>`).join('')}`:''
+ const hits=kitList.filter(t=>matches([t.label,t.title,t.sub,t.keywords,'站内练习'].join(' '),q))
+ return hits.length?`<h3>站内练习</h3>${hits.map(t=>`<a href="${benchURL(t.key)}" class="lessonLink">${benchIcon(t,kitList.indexOf(t))}${t.label} · ${t.title}</a>`).join('')}`:''
 }
 function relatedBench(i){
  return kitList.filter(t=>t.lessonIds.includes(i)).map(t=>`<a href="${benchURL(t.key)}">${t.label}练习</a>`).join('')
 }
 function toolkit(){
  const t=benchMeta(location.hash.split('/')[1])
- return `<div class="kit"><div class="benchHead"><div><div class="kicker"><i></i>ROBOTICS TOOLKIT</div><h1>具身学习工具</h1></div><div class="localNotice">${icon('box',17)}在浏览器本地计算，输入不会上传</div></div>
- <div class="benchMenu" aria-label="切换学习工具">${kitList.map((u,i)=>`<a class="a${i}" href="${benchURL(u.key)}" ${t===u?'aria-current="page"':''}>${benchIcon(u,i)}${u.label}</a>`).join('')}</div>
+ return `<div class="kit"><div class="benchHead"><div><a href="#lab" class="original">实战工坊</a><h1>站内练习</h1></div><div class="localNotice">${icon('box',17)}在浏览器本地计算，输入不会上传</div></div>
+ <div class="benchMenu" aria-label="切换练习">${kitList.map((u,i)=>`<a class="a${i}" href="${benchURL(u.key)}" ${t===u?'aria-current="page"':''}>${benchIcon(u,i)}${u.label}</a>`).join('')}</div>
  <article class="panel bench" id="benchHost"></article>
  <section class="panel benchRelated"><div><h3>相关课程</h3>${t.lessonIds.map(i=>lessonLink(lessons[i])).join('')}</div><div><h3>技术文档与原文</h3>${t.links.map(([name,url])=>`<a href="${url}" class="lessonLink" rel="noopener noreferrer" target="_blank">${icon('link',18)}${name}</a>`).join('')}</div></section></div>`
 }
 function mountBench(){
  const t=benchMeta(location.hash.split('/')[1])
  const host=$('#benchHost')
- document.title=t.label+' · 具身学习工具 · 具身研习所'
+ document.title=t.label+' · 站内练习 · 具身研习所'
  if(!benchCache.has(t.key)){
   const root=document.createElement('div')
   root.innerHTML=`<div class="benchTitle"><h2>${t.title}</h2><button class="muted" data-reset>${icon('refresh',16)}重置</button></div><p class="benchDesc">${t.sub}</p><div class="benchContent"></div>`
