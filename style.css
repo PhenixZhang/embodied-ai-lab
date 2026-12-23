@@ -41,8 +41,8 @@ details.kitDetail{border:0;border-top:1px solid var(--border);padding:11px 0;bor
 /* Learning map */
 :root{--bg:#f7f8fb;--faint:#687180;--accent:#ef5a17;--orange:#c6430a;--ink:#1b2534;--muted:#5d6879;--line:#e4e8ee;--mint:#13795f}
 .wrap{width:min(1140px,91%)}#app{padding-top:32px}.panel{box-shadow:0 2px 5px #20345004;border-radius:16px}
-.mapTop,.dirTitle,.miniHead,.switcher,.mapBar,.mapBar>div,.stageDetail .planTitle,.mapCTA,.unit,.toolLine,.toolEntry,.toolBottom,.toolBottom button,.finishLine h3,.sideCheck h3,.lessonExtras,.takeaway,.pickGroup,.jepaKnobs{display:flex;align-items:center}
-.mapTop,.dirTitle,.miniHead,.toolLine,.toolBottom,.mapBar{justify-content:space-between}
+.mapTop,.dirTitle,.miniHead,.switcher,.stageDetail .planTitle,.mapCTA,.unit,.toolLine,.toolEntry,.toolBottom,.toolBottom button,.finishLine h3,.sideCheck h3,.lessonExtras,.takeaway,.pickGroup,.jepaKnobs{display:flex;align-items:center}
+.mapTop,.dirTitle,.miniHead,.toolLine,.toolBottom{justify-content:space-between}
 .mapTop,.dirTitle{gap:24px}.mapTop{margin:6px 0 24px}
 .mapTop h1,.pageIntro h1{font-size:clamp(1.9rem,3vw,2.35rem);font-weight:760;line-height:1.3;letter-spacing:-.035em;margin:0 0 8px}
 .pageIntro{padding:6px 0 24px}.mapTop p,.pageIntro p{color:var(--muted);font-size:1rem;line-height:1.65}
@@ -50,22 +50,8 @@ details.kitDetail{border:0;border-top:1px solid var(--border);padding:11px 0;bor
 .switcher a{font-weight:560;white-space:nowrap;font-size:.93rem;line-height:1.5;padding:9px 16px;border-radius:8px;color:#586577}
 .switcher a[aria-current]{color:var(--orange);background:white;box-shadow:0 1px 4px #00193218}.switcher a:hover{color:var(--orange)}
 .road{overflow:hidden;box-shadow:0 3px 12px #11253d04}
-.mapBar{padding:22px 32px 0}.mapBar>div{gap:16px}
-.mapBar b{font-size:1rem}.mapBar span,.mapBar button{font-size:.89rem;font-variant-numeric:tabular-nums;color:var(--muted)}
-.mapBar button:hover{color:var(--orange)}
 progress{appearance:none;width:126px;height:6px;border:0;border-radius:8px;overflow:hidden;background:#e8ebef;color:var(--accent)}
 progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-value{background:var(--accent);border-radius:8px}progress::-moz-progress-bar{background:var(--accent)}
-.mapTrack{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));padding:0 1.8%;margin:27px 0 0;list-style:none;border-bottom:1px solid var(--line)}
-.mapTrack li{position:relative;isolation:isolate;text-align:center}
-.mapTrack li:not(:last-child):before{position:absolute;content:'';top:20px;left:50%;width:100%;height:2px;background:repeating-linear-gradient(to right,#d4dbe4 0,#d4dbe4 6px,transparent 6px,transparent 10px);z-index:-1}
-.mapTrack li.passed:before{background:#72bda2}
-.mapTrack a{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 0 24px;gap:4px}
-.station{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f4f6fa;color:#5d697b;border:1px solid #d9dfe8;font:650 1.05rem ui-monospace,Menlo,monospace;box-shadow:0 0 0 7px white;margin-bottom:8px}
-.mapTrack strong{font-size:1.085rem;font-weight:680}.mapOut{font-size:.91rem;color:var(--muted)}.mapTrack small{font-size:.82rem;color:#697485}
-.selected .station,.mapTrack a:hover .station{background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 0 0 5px #ffebdf,0 0 0 9px white}
-.passed .station{background:#e2f7ef;color:#08785c;border-color:#ace5ce}
-.mapTrack .selected strong,.mapTrack .selected .mapOut{color:var(--orange)}
-.mapTrack .selected a:after{content:'';position:absolute;bottom:-1px;left:14%;width:72%;height:3px;border-radius:10px 10px 0 0;background:var(--accent)}
 .stageDetail{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:5.5%;padding:30px 34px 32px;align-items:stretch}
 .planTitle{gap:13px;margin-bottom:14px}.planTitle span{border-radius:6px;color:var(--orange);background:#fff0e6;font-size:.9rem;font-weight:650;padding:4px 9px;white-space:nowrap}
 .planTitle h2{font-size:1.38rem;font-weight:700}.unit{gap:12px;padding:13px 0 13px 3px;line-height:1.5}.unit+.unit{border-top:1px solid #edf0f3}
@@ -91,27 +77,27 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
 .labDrills h2{margin-bottom:12px}.labDrills .benchMenu{margin-bottom:24px}
 .jepaLab{margin:19px 0;padding:20px;background:#f6f8fa;border:1px solid var(--line);border-radius:13px}.jepaLab h3{margin:0 0 10px}.jepaKnobs{margin:12px 0;gap:12px;flex-wrap:wrap}.jepaKnobs button{border:1px solid var(--line);background:white}.jepaKnobs [aria-pressed=true]{background:#fff1e7;border-color:#ffad7f}.glide{position:relative;height:56px;margin:18px 0 10px;background:linear-gradient(transparent 49%,#c3cdd7 49% 52%,transparent 52%)}.glide:after{left:72%;position:absolute;content:"目标";font-size:.88rem;top:-14px;transform:translateX(-50%);color:var(--mint)}.glide i,.glide span{position:absolute;top:55%;height:30px;width:30px;transform:translate(-50%,-50%);border-radius:6px}.glide i{width:48px;height:38px;border:2px dashed #29a480;left:72%}.glide span{left:var(--shift);background:var(--color);transition:left .36s}.jepaLab small{display:block;margin-top:9px}
 @media(max-width:1000px){
- .stageDetail{gap:4%;padding:24px}.mapBar{padding:19px 24px 0}.finishLine{padding:19px}.mapTrack strong{font-size:1rem}.mapTrack small{font-size:.79rem}.mapTrack{padding:0 1%}.rowTools .toolEntry{padding:14px}.rowTools,.dirGrid{gap:12px}.rowTools b{font-size:.95rem}.dirGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mapTop p{max-width:28em}.planTitle h2{font-size:1.19rem}.mapTop h1{font-size:2rem}.filters .input{float:none;margin:0 0 10px;max-width:none}
+ .stageDetail{gap:4%;padding:24px}.finishLine{padding:19px}.rowTools .toolEntry{padding:14px}.rowTools,.dirGrid{gap:12px}.rowTools b{font-size:.95rem}.dirGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mapTop p{max-width:28em}.planTitle h2{font-size:1.19rem}.mapTop h1{font-size:2rem}.filters .input{float:none;margin:0 0 10px;max-width:none}
 }
-@media(max-width:800px){.rowTools .toolEntry{gap:8px}.mapTrack .mapOut{font-size:.84rem}.planTitle{gap:9px}.stageDetail{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}}
+@media(max-width:800px){.rowTools .toolEntry{gap:8px}.planTitle{gap:9px}.stageDetail{grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}}
 @media(max-width:760px){
  #app{padding-top:20px}.wrap{width:92%}.mapTop{align-items:flex-start;flex-direction:column;gap:14px;margin:0 0 14px}.mapTop p{max-width:none;font-size:.93rem}.switcher{width:100%}.switcher a{flex:1;text-align:center;padding:8px 4px;font-size:.88rem}.mapTop h1,.pageIntro h1{font-size:1.75rem;margin-bottom:6px}
- .mapBar{padding:16px 17px 0}.mapBar>div{gap:8px}.mapBar b{font-size:.93rem}.mapBar button{gap:4px}progress{width:62px}
- .mapTrack{grid-template-columns:repeat(3,1fr);row-gap:14px;margin:17px 0;padding:0 6px 14px}.mapTrack .station{height:30px;width:30px;font-size:.86rem;margin-bottom:2px;box-shadow:0 0 0 3px #fff}.mapTrack .selected .station{box-shadow:0 0 0 3px #ffebdf,0 0 0 5px white}.mapTrack li:not(:last-child):before{top:15px}.mapTrack li:nth-child(3):before{display:none}.mapTrack a{gap:3px;padding-bottom:6px}.mapTrack strong{font-size:.955rem}.mapTrack .mapOut{font-size:.815rem}.mapTrack small{font-size:.76rem}.mapTrack .selected a:after{width:52%;left:24%;height:2px}
+ progress{width:62px}
+
  .stageDetail{display:flex;flex-direction:column;gap:20px;padding:2px 17px 18px}.planTitle h2{font-size:1.1rem}.planTitle span{font-size:.83rem;padding:4px 6px}.planTitle{margin-bottom:7px}.unit{gap:8px;padding:12px 0}.unit b{font-size:.96rem}.unit small{font-size:.82rem}.mapCTA{margin-top:12px;gap:15px}.mapCTA .primary{padding:0 16px}.finishLine{padding:15px 18px}.finishLine>b{font-size:1.07rem;margin:7px 0}.finishLine details{margin:8px 0 13px}
  .rowTools{grid-template-columns:1fr;gap:9px}.rowTools .toolEntry{gap:12px}.dirTitle{gap:10px;align-items:flex-start}.dirTitle .secondary{padding:0 12px;min-height:37px;font-size:.89rem}.filters{padding:14px}.pickGroup{gap:3px}.pickGroup small{margin-right:3px}.pickGroup button{padding:7px 9px;font-size:.885rem}.dirTitle .pageIntro{padding-top:0}.toolTile{padding:16px 17px}
  .lessonExtras{gap:10px}.prose,.essay,.work,.lib,.job{padding:18px}.takeaway{padding:13px 15px;gap:9px;display:block}.takeaway b{display:block;margin-bottom:4px}.observations .essay h2{font-size:1.18rem}.jepaLab{padding:13px}.jepaKnobs{gap:6px}.jepaKnobs button{padding:7px}.actions .secondary,.actions .primary{font-size:.915rem;padding:0 12px}
 }
 @media(max-width:600px){.dirGrid{grid-template-columns:1fr}.toolMark{height:39px;width:39px}.rowTools .toolEntry{padding:13px 16px}.pageIntro p{font-size:.95rem}.toolPage .actions{gap:9px}.toolPage .toolLine{font-size:.88rem}}
-@media(max-width:380px){.mapBar progress{display:none}.mapTop h1{font-size:1.6rem}.planTitle{align-items:flex-start}.unit{gap:7px}.mapTrack .mapOut{font-size:.75rem}.mapCTA{flex-wrap:wrap}.miniHead h2{font-size:1.1rem}.mapTrack small{font-size:.75rem}.mapTrack strong{font-size:.88rem}}
+@media(max-width:380px){.mapTop h1{font-size:1.6rem}.planTitle{align-items:flex-start}.unit{gap:7px}.mapCTA{flex-wrap:wrap}.miniHead h2{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .toolBottom a[download]{display:inline-flex;align-items:center;gap:6px}
 @media(min-width:761px) and (max-height:800px){
- #app{padding-top:22px}.navline{height:66px}.mapTop{margin:0 0 17px}.mapBar{padding-top:17px}.mapTrack{margin-top:19px}.mapTrack a{padding-bottom:17px}.stageDetail{padding-top:23px;padding-bottom:23px}.unit{padding-block:11px}.mapCTA{margin-top:15px}.planTitle{margin-bottom:10px}.finishLine{padding-block:18px}
+ #app{padding-top:22px}.navline{height:66px}.mapTop{margin:0 0 17px}.stageDetail{padding-top:23px;padding-bottom:23px}.unit{padding-block:11px}.mapCTA{margin-top:15px}.planTitle{margin-bottom:10px}.finishLine{padding-block:18px}
 }
-@media(max-width:760px){.mapBar{padding-top:14px}.mapTrack{margin:15px 0 11px;padding-bottom:10px;row-gap:10px}.planTitle{margin-bottom:6px}.mapTop p{font-size:.935rem}.stageDetail{gap:15px}.unit{padding-block:10px}.mapTrack li:nth-child(3n+1){clear:left}}
-@media(max-width:420px){.mapTrack small{font-size:.75rem}.mapTrack .passed small{max-width:90px}.mapBar progress{width:40px}.mapCTA{gap:9px}.mapCTA .primary{font-size:.95rem}.mapCTA small{font-size:.82rem}}
+@media(max-width:760px){.planTitle{margin-bottom:6px}.mapTop p{font-size:.935rem}.stageDetail{gap:15px}.unit{padding-block:10px}}
+@media(max-width:420px){.mapCTA{gap:9px}.mapCTA .primary{font-size:.95rem}.mapCTA small{font-size:.82rem}}
 .simulationKey{margin:0 0 13px}.simulationKey table{width:100%;min-width:490px;border-collapse:collapse;margin-bottom:12px;font-size:.91rem}.simulationKey :is(th,td){padding:9px 5px;text-align:left;border-bottom:1px solid var(--line)}.simulationKey td:last-child{font-weight:650;color:var(--mint)}.simulationKey .tableWrap{overflow-x:auto}
 /* Codex Skill examples */
 .case-paper{--case:#b9470e;--pale:#fff0e4;--meter:#fc782e}
@@ -294,4 +280,128 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
  .adaNext{display:grid}
  .adaTable small{display:block}
  .adaStats b{margin-left:1px}
+}
+
+/* Illustrated course map */
+.pickRoute,.jobStage,.jobsMap{font-size:.94rem;line-height:1.6;font-weight:610;color:#b54007;white-space:nowrap}
+.pickRoute:hover,.jobStage:hover,.jobsMap:hover{text-decoration:underline;text-underline-offset:4px}
+.road .stageDetail{scroll-margin-top:96px;padding:24px 30px 26px;gap:4.5%}
+.stageDetail h2:focus{outline:none}
+.stagePrompt{color:#546072;font-size:1rem;line-height:1.7;margin:0 0 8px}
+.road .planTitle{margin-bottom:8px}
+.road .unit{padding:11px 0 11px 3px}
+.road .mapCTA{margin-top:15px}
+.road .mapCTA .primary{background:#c7480c}
+.road .mapCTA .primary:hover{background:#aa3d08}
+.atlasMenu,.atlasProgress,.atlasActions,.indexHead,.jobsPath,.jobsMap,.jobStage{display:flex;align-items:center}
+.atlasMenu{position:relative;justify-content:space-between;gap:14px;padding:12px 27px 5px;background:#fafcff}
+.atlasProgress{gap:12px;font-size:.91rem;white-space:nowrap}
+.atlasProgress label{font-weight:650}
+.atlasProgress progress{width:108px;height:7px}
+.atlasProgress span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.atlasActions{gap:15px}
+.atlasActions button{min-height:38px;font-size:.91rem;color:#455367;gap:6px;padding:0 4px;font-weight:530}
+.atlasActions button:hover{color:var(--orange)}
+.atlasBoard{height:246px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#fafcff,#f3f7fc 60%,#fcfdff);border-bottom:1px solid #dce5ee}
+.atlasBoard:before{position:absolute;content:'';inset:0;z-index:-1;background:radial-gradient(circle,#7f9cbd3d .9px,transparent 1.1px) 50% 20% /18px 18px;mask-image:linear-gradient(transparent,black 28%,#000 69%,transparent)}
+.trailLine,.atlasPoints{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;list-style:none;display:block}
+.trailLine.narrow{display:none}
+.trailLine path{stroke:#c8d6e7;stroke-width:12;vector-effect:non-scaling-stroke}
+.trailLine .ahead path{stroke:#ffac78}
+.trailLine .walked path{stroke:#5cb399}
+.trailLine g .dash{stroke:#fff;stroke-width:2.5;stroke-dasharray:6 8}
+.atlasPoints li{position:absolute;left:calc(var(--x) - var(--width) / 2);top:var(--y);width:var(--width)}
+.mapPoint{--size:99px;--base:119px;--rim:#b8cbe0;--edge:#cfdeec;--pad:#f6faff;--dot:#536781;position:absolute;top:calc(8px - var(--size));left:5%;width:90%;text-align:center;border-radius:12px;display:flex;align-items:center;flex-direction:column}
+.mapPoint .scene{position:relative;width:100%;height:calc(var(--size) + 19px);display:flex;justify-content:center}
+.mapPoint .scene:before,.mapPoint .scene:after{content:'';position:absolute;bottom:8px;border-radius:50%;width:var(--base);height:35px;background:var(--pad);border:2px solid var(--rim);box-shadow:0 4px var(--edge),0 6px 0 var(--rim),0 11px 13px #34486b19}
+.mapPoint .scene:after{background:none;clip-path:inset(52% 0 0 0);border:1px solid var(--edge);bottom:13px;width:calc(var(--base) - 14px);height:27px;box-shadow:none}
+.routeArt{display:block;flex:none;height:var(--size,52px);width:var(--size,52px);background-image:url('art/stages.webp');background-repeat:no-repeat;background-size:300% 200%;mix-blend-mode:multiply}
+.mapPoint .routeArt{z-index:2;position:relative;transition:transform .2s}
+.mapPoint:hover .routeArt,.mapPoint:focus-visible .routeArt{transform:translateY(-5px) scale(1.04)}
+.stepPin{position:absolute;z-index:3;bottom:-3px;background:var(--dot);border:2px solid white;color:white;border-radius:16px;min-width:32px;height:26px;box-shadow:0 2px 4px #24345011;display:grid;place-items:center;font-size:.875rem;font-weight:730;font-variant-numeric:tabular-nums}
+.mapPoint strong{font-size:1.1rem;line-height:1.45;margin-top:10px;letter-spacing:-.01em}
+.mapPoint small{color:#536176;line-height:1.6;margin-top:2px;white-space:nowrap}
+.mapPoint.passed{--edge:#b4e4d2;--rim:#3aac86;--pad:#e2fbf1;--dot:#13795f}
+.mapPoint.passed small{color:#107059}
+.mapPoint[aria-current],.mapPoint:hover{--edge:#ffccaa;--rim:#fb762c;--pad:#fff2e7;--dot:#d34603;color:#ba4006}
+.mapPoint[aria-current] .scene:before{box-shadow:0 4px var(--edge),0 6px 0 var(--rim),0 0 0 8px #ffb57c41,0 14px 20px #eb7d382d}
+.mapPoint[aria-current] small{color:#a13806;font-weight:550}
+.mapPoint[aria-current].passed .stepPin{background:var(--mint)}
+.atlasExtra{margin-top:22px}
+.jobsPath{gap:14px;flex-wrap:wrap;margin:-3px 0 20px}
+.jobsMap,.jobStage{gap:8px}
+.jobsPath span{color:var(--muted);font-size:.96rem}
+.jobStage{margin-top:14px}
+.entryGuide a{padding:15px 3px;display:flex;align-items:center;gap:18px;min-height:82px}
+.entryGuide a+a,.atlasIndex section+section{border-top:1px solid var(--line)}
+.entryGuide b,.indexHead b{font-size:1.06rem;line-height:1.5}
+.entryGuide em,.indexHead>span{font-weight:600;color:#a44112;font-style:normal;font-size:.9rem;white-space:nowrap;margin-left:auto}
+.entryGuide small,.indexHead small{display:block;margin-top:4px;font-size:.93rem;color:var(--muted);line-height:1.6}
+.guideNote{border-radius:10px;padding:12px 16px;color:#465365;background:#f3f7fb;line-height:1.7;font-size:.945rem;margin-top:10px}
+.atlasIndex section{padding:10px 0}
+.indexHead{gap:15px;padding:6px 4px}
+.atlasIndex .lessonLink{margin-left:66px;padding-block:10px;font-size:1rem}
+@media(max-width:980px){
+ .mapPoint{--size:87px;--base:98px}
+ .mapPoint strong{font-size:1rem}
+ .atlasMenu{padding-inline:20px}
+ .road .stageDetail{padding:22px;gap:22px}
+}
+@media(max-width:760px){
+ .atlasBoard{height:314px}
+ .atlasMenu{flex-wrap:wrap;gap:2px;padding:12px 16px 0}
+ .atlasProgress{width:100%;gap:10px}
+ .atlasProgress progress{flex:1;min-width:36px}
+ .atlasActions{width:100%;justify-content:space-between;gap:5px}
+ .atlasActions button{padding:0;gap:4px;font-size:.875rem}
+ .trailLine.narrow{display:block}.trailLine.wide{display:none}
+ .trailLine path{stroke-width:9}
+ .trailLine g .dash{stroke-width:2;stroke-dasharray:4 6}
+ .atlasPoints li{left:calc(var(--mx) - 16%);top:var(--my);width:32%}
+ .mapPoint{--size:clamp(60px,16.5vw,70px);--base:clamp(65px,18vw,82px);top:calc(5px - var(--size));left:0;width:100%}
+ .mapPoint .scene{height:calc(var(--size) + 12px)}
+ .mapPoint .scene:before{height:20px;bottom:6px;box-shadow:0 3px var(--edge),0 4px 0 var(--rim),0 7px 10px #34486b15}
+ .mapPoint[aria-current] .scene:before{box-shadow:0 3px var(--edge),0 4px 0 var(--rim),0 0 0 5px #ffbf8c4f}
+ .mapPoint .scene:after{bottom:9px;height:15px;width:calc(var(--base) - 10px)}
+ .stepPin{height:21px;min-width:26px;bottom:-4px;font-size:.75rem}
+ .stepPin svg{width:14px;height:14px}
+ .mapPoint strong{font-size:.96rem;margin-top:8px}
+ .mapPoint small{font-size:.79rem;margin-top:0;line-height:1.45}
+ .road .stageDetail{padding:18px 16px;gap:16px;scroll-margin-top:106px}
+ .stagePrompt{margin-bottom:4px}
+ .road .unit{padding:11px 0}
+ .road .mapCTA{margin-top:11px}
+ .mapTop p{font-size:1rem}.pickRoute{font-size:.96rem}
+ .entryGuide a,.indexHead{gap:10px;padding:13px 0;--size:40px}
+ .entryGuide a{align-items:flex-start}
+ .entryGuide b,.indexHead b{font-size:1rem}
+ .entryGuide em{font-size:.875rem;line-height:1.75}
+ .entryGuide small,.indexHead small{font-size:.885rem}
+ .atlasIndex .lessonLink{margin-left:12px}
+ .atlasIndex .lessonLink small{display:none}
+ .jobsPath{gap:6px 15px}.jobsPath span{display:none}
+}
+@media(max-width:370px){
+ .atlasMenu{padding-inline:10px}
+ .atlasActions button{gap:2px}
+ .atlasActions svg{width:15px}
+ .mapPoint strong{font-size:.875rem}
+ .mapPoint small{font-size:.75rem}
+ .entryGuide a{--size:31px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.mapPoint .routeArt{transition:none}}
+
+.guideModes{background:#edf1f6;display:flex;padding:4px;border-radius:11px;gap:6px;margin-bottom:5px}
+.guideModes button{min-height:38px;flex:1;border-radius:8px;font-size:.94rem;font-weight:610;color:#556075}
+.guideModes button[aria-pressed=true]{color:#ad3b0a;background:white;box-shadow:0 1px 4px #00193214}
+.tourIcon{display:grid;place-items:center;background:#edf5ff;border-radius:13px;color:#2c62a2;width:var(--size,52px);height:var(--size,52px);flex:none}
+.entryGuide a:nth-child(2) .tourIcon{color:#256e5c;background:#e2f7f1}
+.entryGuide a:nth-child(3) .tourIcon{color:#b14310;background:#fff1e7}
+.entryGuide a:nth-child(4) .tourIcon{color:#7359ae;background:#f4efff}
+@media(max-width:480px){
+ .entryGuide a{display:grid;grid-template-columns:auto 1fr auto;gap:0 9px;align-items:start}
+ .entryGuide a>span{display:contents}
+ .entryGuide a>i{grid-row:1 / 3}
+ .entryGuide a>small,.entryGuide a>span small{grid-row:2;grid-column:2 / 4}
+ .entryGuide a>em{grid-row:1;grid-column:3}
 }
