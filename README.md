@@ -4,6 +4,16 @@
 
 给有大模型、多模态或 Agent 经验的工程师准备的中文学习路线。通过 18 节课，练习让模型根据观测做决策，并在物理环境中验证结果。
 
+## GPT-Ada 专题
+
+从[知乎回答和评论](https://www.zhihu.com/question/2118649021137023119/answer/2118759887249334864)出发，分别看官方演示、开源项目的计时数据和本站的推块实验。
+
+1. [看懂演示](https://phenixzhang.github.io/embodied-ai-lab/#industry/ada) · 对照 [OpenAI Voyager](https://openai.com/index/voyager/#robotics) 的取花瓶和弹琴案例，切换执行框架，分清平均奖励、仿真得分和完整任务成功率。
+2. [拆解推理耗时](https://phenixzhang.github.io/embodied-ai-lab/#industry/ada/runtime) · 切换 GR00T 基线和 Lento 加权方式。知乎回答中的 453/500 与[项目原始记录](https://github.com/ultrafast-embodied/ultrafast-embodied/blob/582229304b28c576f6187780c3dbcff95a3f6b34/VLA/GR00T-N1.7/docs/results/5090/libero10.json)中的 447/500 分开列示。
+3. [动手做对照](https://phenixzhang.github.io/embodied-ai-lab/#industry/ada/lab) · 比较五种读取目标的时机，再把移标推迟一步。两轮共 40 局 MuJoCo 仿真，附逐步记录、CSV 导出和 Codex 练习题。
+
+解压 [CPU 实验包](rail-lab.zip) 后，在实验目录运行 `python3 check_runtime.py --download` 即可复算开源数据。按包内 README 安装 MuJoCo 后，运行 `python refresh_target.py` 和 `python refresh_target.py --move-after 3` 可重跑两轮观察实验。实验没有调用 GPT-Ada 或真实机器人。
+
 ## 从哪里开始
 
 - 刚接触具身智能，可以先走 5 小时路线，完成任务拆解、行业判断、岗位对照、仿真和模型接入。
@@ -12,7 +22,7 @@
 
 ## 用 Codex 跑两个实测案例
 
-[学习工具](https://phenixzhang.github.io/embodied-ai-lab/#tools) 中有 16 个工具，可按读论文、看数据、学大模型、跑仿真和做评测筛选。两份原创 Skill 都包含完整的说明、Codex 配置和辅助脚本。
+[学习工具](https://phenixzhang.github.io/embodied-ai-lab/#tools) 中有 18 个工具，可按读论文、看数据、学大模型、跑仿真和做评测筛选。两份原创 Skill 都包含完整的说明、Codex 配置和辅助脚本。
 
 | Skill | 从案例开始 | 下载与源码 |
 | --- | --- | --- |

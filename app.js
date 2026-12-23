@@ -57,7 +57,7 @@ function saveBtn(id){
 const badges={'GitHub':'GH','招聘':'聘','知乎':'知','飞书':'飞','视频':'▶','技术博客':'文','平台文档':'HF','论文':'arXiv'}
 function badge(s){
  let b=badges[s.type],c='s'+Object.keys(badges).indexOf(s.type)
- if(s.id==='er'){b='G';c='sg'}else if(s.id==='ms'||s.id==='mj'){b='MJ';c='sm'}
+ if(s.id==='ada_behavior'){b='B';c='sm'}else if(s.id==='er'){b='G';c='sg'}else if(s.id==='ms'||s.id==='mj'){b='MJ';c='sm'}
  else if(['pi','ollama','sky'].includes(s.id)){b=s.id==='pi'?'π':'◎';c='sk'}
  else if(s.id==='smol'||b==='HF'){b='🤗';c='sh'}
  if(s.type==='GitHub')b='<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.54v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.53-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.13c0 .3.21.65.8.54A11.5 11.5 0 0 0 12 .7Z"/></svg>'
@@ -100,6 +100,7 @@ function routeMap(short=false){
  const mode=(b,label)=>`<a href="${routeURL(b)}" ${b===short?'aria-current="page"':''}>${label}</a>`
  return `<div class="mapTop"><div><h1>具身智能学习地图</h1><p>${short?'从一个推块任务入手，试试让大模型根据反馈改计划。':'用大模型做一个能在面试中演示的机器人项目。'}</p></div>
  <div class="switcher" aria-label="学习路线">${mode(false,'完整路线 · 24 小时')}${mode(true,'快速上手 · 5 小时')}</div></div>
+ ${adaBanner()}
  <section class="road panel" aria-label="学习地图"><div class="mapBar"><div><b>${finished?'路线已完成':count?'学习进度':i===0?'从这里开始':'学习进度'}</b><span>${count} / ${track.length} 节</span><progress max="${track.length}" value="${count}" aria-label="已完成课程"></progress></div><button data-act="notes">${icon('note',17)}学习笔记</button></div>
  <ol class="mapTrack ${short?'speed':''}" style="--cols:${path.length}">${path.map((s,j)=>`<li class="${completeStage(s)?'passed':''} ${j===i?'selected':''}"><a href="${routeURL(short,j)}" ${j===i?'aria-current="step"':''}><span class="station">${completeStage(s)?icon('tick',20):idx(j)}</span><strong>${s.short}</strong><span class="mapOut">${s.output}</span><small>${j===0?'起点 · ':j===path.length-1?'终点 · ':''}${short?s.lessons[0].min+' 分钟':s.h+' 小时'}${completeStage(s)?' · 已完成':s.lessons.some(l=>isDone(l.i))?' · 进行中':''}</small></a></li>`).join('')}</ol>
  <div class="stageDetail"><div class="plan"><div class="planTitle"><span>${short?'第 '+(i+1)+' 课':stageName(i)}</span><h2>${selected.desc}</h2></div>
@@ -160,7 +161,7 @@ function lesson(){
  const helper=toolByKey(['hello','paper','aminer','viewer','mujoco','viewer','hello','ollama','rerun','papers','libero','datasets','jepa','rerun','compass','trace','zotero','trace'][num])
  return `<div class="crumb"><a href="${routeURL(quick,i)}">学习地图</a> / ${quick?'5 小时上手':stageName(l.stage)+' · '+s.name} / 第 ${quick?i+1:l.i+1} 课</div>
  <div class="columns reader"><article class="panel prose"><div class="lead"><small>${l.min} 分钟</small> <small>·</small> <small>${l.refs.length} 份资料</small></div>
- <h1>${l.title}</h1><div class="takeaway"><b>重点</b><p>${l.intro}</p></div>${lessonSteps(l)}
+ <h1>${l.title}</h1><div class="takeaway"><b>重点</b><p>${l.intro}</p></div>${lessonSteps(l)}${num===1?adaBanner():[6,13].includes(num)?adaBanner("runtime"):[8,14].includes(num)?adaBanner("lab"):""}
  <div class="assignment"><h3>${icon('flag')}动手做</h3><p>${l.task}</p>
  <a href="#${l.go}">${titles[l.go]}</a>${relatedBench(l.i)}${l.code==='rail'||l.code==='llm'?`<a href="rail-lab.zip" download="rail-lab.zip">下载实验包</a>`:''}</div>
  ${num===12?answerJEPA():''}<details><summary>自测 · ${l.q}</summary><p>${l.a}</p></details>
@@ -176,9 +177,9 @@ const industryEntries=[
  ['预测画面越准，操作就越稳吗？','z2','CodePoet 提醒读者关注接触、遮挡和长时间累积的偏差。动作决策可能只差指尖附近的几毫米。','评论里的不同意见','AIR 认为不能轻易排除像素预测。phozon 追问是否需要显式求解物理方程。yzhao334 提醒先分清 VLA 和控制器的职责。','对照视频预测与表征预测。固定初态、候选动作和计算时间，比较选出的动作能否把方块推到位。',['visual','jepa'],12],
  ['仿真器、世界模型和策略怎么配合？','z3','先读 Heskey0 第 4 章，认识传感器和仿真器。再看第 6 章，区分预测“会发生什么”和决定“该做什么”。','评论补充的研究','「何亿亿」提到 Neural Motion Simulator。读论文时先看它预测的是哪种物理状态，再判断结论能否用于其他任务。','只改推杆阻尼，记录相同动作的位移差。用这个例子检查模型是否遗漏了关键变量。',['survey','mosim','mj'],4]
 ]
-function industry(){return intro('','行业观察','从四个具体问题入手，对照知乎讨论、论文和可复现的实验。')+
- `<div class="columns sub"><section class="observations">${industryEntries.map(([title,id,main,tag,reply,act,r,n],i)=>`<article class="panel essay"><div class="row">${ext(src[id],src[id].org+' · 知乎原文','original')}${saveBtn(id)}</div><h2>${title}</h2><p>${main}</p><details ${i===0?'open':''}><summary>${tag}</summary><p>${reply}</p>${links(r)}</details><div class="tryNow"><b>怎么验证</b><p>${act}</p><a href="${lessonURL(n)}">${i===0?'试试颜色与速度实验':lessons[n].title}</a></div></article>`).join('')}</section>
- <aside><section class="panel explain"><h3>哪些岗位用得上？</h3><p>对照小鹏、智元和自变量的公开招聘要求，选出值得补的技能。</p><a class="primary" href="#jobs">看岗位要求</a></section><section class="panel explain"><h3>读论文时一起用</h3>${dirEntry(toolByKey('paper'))}${dirEntry(toolByKey('aminer'))}</section><small>其余三篇文章的评论选读于 2026 年 12 月 21 日。12 月 22 日查看 JEPA 专栏时，页面暂无公开评论。</small></aside></div>`}
+function industry(){return intro('','行业观察','从 GPT-Ada 等五个案例入手，对照知乎讨论、论文和可复现的实验。')+
+ `<div class="columns sub"><section class="observations">${adaFeature()}${industryEntries.map(([title,id,main,tag,reply,act,r,n],i)=>`<article class="panel essay"><div class="row">${ext(src[id],src[id].org+' · 知乎原文','original')}${saveBtn(id)}</div><h2>${title}</h2><p>${main}</p><details ${i===0?'open':''}><summary>${tag}</summary><p>${reply}</p>${links(r)}</details><div class="tryNow"><b>怎么验证</b><p>${act}</p><a href="${lessonURL(n)}">${i===0?'试试颜色与速度实验':lessons[n].title}</a></div></article>`).join('')}</section>
+ <aside><section class="panel explain"><h3>哪些岗位用得上？</h3><p>对照小鹏、智元和自变量的公开招聘要求，选出值得补的技能。</p><a class="primary" href="#jobs">看岗位要求</a></section><section class="panel explain"><h3>读论文时一起用</h3>${dirEntry(toolByKey('paper'))}${dirEntry(toolByKey('aminer'))}</section><small>SkyDive、世界模型和具身综述三篇的评论选读于 2026 年 12 月 21 日。12 月 22 日查看 JEPA 专栏时，页面暂无公开评论。</small></aside></div>`}
 function jobs(){return intro('CAREER MAP','社招岗位地图','从三份招聘要求里找出能复用的经验。岗位是否仍在招聘，请以原文为准。')+
  `<div class="jobGrid">${[
  ['xp','优先对照','交互式后训练、工具使用、长程决策与数据质量。已有的 VLM 训练和 Agent 经验可以直接关联。','对照使用新旧观测的两组轨迹，演示如何把错误片段改成纠正示例。','你如何判断任务完成？何时放弃旧记忆？',8],
@@ -209,7 +210,7 @@ const caseText={
 const getRuns=()=>traces.filter(r=>r.case===caseKey)
 const maxStep=()=>Math.max(...getRuns().map(r=>r.steps.length))
 function lab(){return intro('PRACTICE LAB','实战工坊','先选一个练习，或在下方回放实验，看看两种策略为什么会给出不同的结果。')+
- `<section class="labDrills"><h2>站内练习</h2>${drillMenu()}</section><section class="panel work"><div class="panelTitle"><h2>MuJoCo 轨道推块</h2><a download="rail-lab.zip" href="rail-lab.zip" class="primary">${icon('download')}下载实验包</a></div>
+ `<section class="labDrills"><h2>站内练习</h2>${drillMenu()}</section>${adaBanner('lab')}<section class="panel work"><div class="panelTitle"><h2>MuJoCo 轨道推块</h2><a download="rail-lab.zip" href="rail-lab.zip" class="primary">${icon('download')}下载实验包</a></div>
  <p>把方块中心推到目标 ±15 mm 内并正常停止。推杆只能向右。以下是 CPU 仿真记录，逐步展示每个技能结束时的状态。</p>
  <div class="chips" id="cases">${Object.entries(caseNames).map(([k,n])=>`<button data-case="${k}" class="${caseKey===k?'chosen':''}">${n}</button>`).join('')}</div>
  <div id="replay"></div><div class="player"><button class="primary" data-act="play" id="play"></button><button data-act="back" class="secondary">上一步</button><button data-act="step" class="secondary">下一步</button><input type="range" min="0" value="${step}" id="step" aria-label="轨迹步数"><span id="at"></span></div>
@@ -247,8 +248,8 @@ function pop(title,html){
 }
 function showSearch(){
  const q=$('#globalq').value.trim(),ls=lessons.filter(l=>matches([l.title,l.intro,stages[l.stage].name,...l.parts.flat()].join(' '),q)),rs=sources.filter(s=>matches([s.title,s.hint,s.org,s.type].join(' '),q))
- const kt=dirSearch(q)+benchSearch(q)
- $('#hits').innerHTML=q?`${kt}${ls.length?'<h3>课程</h3>'+ls.map(lessonLink).join(''):''}${rs.length?'<h3>资料</h3>'+refs(rs.map(s=>s.id)):''}${kt||ls.length+rs.length?'':'<p>没有找到匹配的课程、工具或资料</p>'}`:`<h3>推荐搜索</h3><div class="chips">${['JEPA','Skill','VLA','大模型','MuJoCo','工具调用','社招','飞书'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div>`
+ const kt=(q&&matches('GPT-Ada GPT Ada Voyager 所了个长 UltraFast GR00T Lento RSI 推理加速 RUA 观察时机',q)?adaBanner():'')+dirSearch(q)+benchSearch(q)
+ $('#hits').innerHTML=q?`${kt}${ls.length?'<h3>课程</h3>'+ls.map(lessonLink).join(''):''}${rs.length?'<h3>资料</h3>'+refs(rs.map(s=>s.id)):''}${kt||ls.length+rs.length?'':'<p>没有找到匹配的课程、工具或资料</p>'}`:`<h3>推荐搜索</h3><div class="chips">${['GPT-Ada','JEPA','Skill','VLA','大模型','MuJoCo','工具调用','社招','飞书'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div>`
 }
 function search(){
  pop('搜索课程、工具和资料',`<label class="input">${icon('search')}<input id="globalq" autocomplete="off" type="search" placeholder="课程、学习工具、论文或岗位" aria-label="全站搜索"></label><div id="hits"></div>`)
@@ -273,11 +274,13 @@ function render(reset=true){
  page=Object.hasOwn(titles,name)||name==='lesson'?name:'home';num=Math.max(0,Math.min(17,(parseInt(n)||1)-1))
  quick=mode==='fast'&&fastIds.includes(num)
  drill=page==='tools'&&kitList.some(t=>t.key===n)
+ const adaView=page==='industry'&&n==='ada'?(Object.hasOwn(adaSections,mode)?mode:'read'):''
  const picked=page==='tools'&&n==='item'&&toolByKey(mode)
  if(reset){query='';filter='全部';step=0}
- document.title=(page==='lesson'?lessons[num].title:page==='home'?'具身智能学习地图':picked?picked.title:titles[page])+' · 具身研习所'
+ document.title=(adaView?'GPT-Ada · '+adaSections[adaView]:page==='lesson'?lessons[num].title:page==='home'?'具身智能学习地图':picked?picked.title:titles[page])+' · 具身研习所'
  header()
- $('#app').innerHTML=({home,fast,lesson,industry,jobs,lab,tools:()=>drill?toolkit():picked?toolDetail(picked):toolsPage(),library:()=>library(false),saved:()=>library(true)})[page]()
+ $('#app').innerHTML=({home,fast,lesson,industry:()=>adaView?adaPage(adaView):industry(),jobs,lab,tools:()=>drill?toolkit():picked?toolDetail(picked):toolsPage(),library:()=>library(false),saved:()=>library(true)})[page]()
+ if(adaView)mountAda(adaView)
  if(drill)mountBench()
  if($('#motionResult'))jepaRender()
  if(page==='lab'){draw();timing()}if($('#libq')){$('#libq').value=query;showLib()}

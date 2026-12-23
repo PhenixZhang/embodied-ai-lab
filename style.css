@@ -190,3 +190,109 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
  .caseRead table{font-size:.875rem}
 }
 @media(max-width:375px){.caseCard .caseLinks{gap:2px 10px}.caseCard .caseLinks svg{display:none}.mainInstall{gap:6px 8px}.mainInstall :is(.primary,.secondary){padding:0 8px}}
+
+/* GPT-Ada case study */
+.adaBanner{display:flex;align-items:center;gap:18px;padding:14px 20px;border:1px solid #f2dac9;background:#fff8f2;color:#533320;border-radius:13px;margin:0 0 18px;text-decoration:none;line-height:1.5}
+.adaBanner:hover{background:#fff2e7;box-shadow:0 2px 5px #c2490b08}
+.adaBanner span,.adaTag{display:inline-flex;align-items:center;gap:7px;color:#ab400b;font-size:.91rem;font-weight:700}
+.adaBanner b{font-size:.97rem;font-weight:600}
+.adaBanner small{margin-left:auto;color:#ab400b;white-space:nowrap}
+.adaBanner small:after{content:' →'}
+#hits .adaBanner,.prose .adaBanner{margin-top:20px}
+.adaFeature .caseRow{display:flex;align-items:center}
+.adaFeature p+p{margin-top:8px}
+.adaHead h1{font-size:clamp(1.85rem,3vw,2.35rem);letter-spacing:-.035em;line-height:1.3}
+.adaHead p{margin-top:10px;color:#505966}
+.adaLinks{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px;font-size:.94rem}
+.adaHead .adaLinks{margin-top:9px}
+.adaLink,.adaLinks a:not(.primary){color:#ab400b;font-weight:580}
+.adaLink:after{content:' ↗';font-size:.8em}
+.adaLink:hover,.adaLinks a:not(.primary):hover{text-decoration:underline;text-underline-offset:4px}
+.adaTabs{display:flex;align-items:stretch;gap:36px;margin:18px 0 20px;border-bottom:1px solid #dcdee2}
+.adaTabs a{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#505764;padding:14px 2px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.adaTabs a span{font-size:.8rem;font-variant-numeric:tabular-nums}
+.adaTabs a:hover,.adaTabs a[aria-current]{color:#b44612;border-color:#e35818}
+.adaArticle{padding:30px 36px 32px;min-width:0;overflow-wrap:anywhere}
+.adaArticle section+section,.adaNext{padding-top:28px;margin-top:28px;border-top:1px solid var(--line)}
+.adaArticle h2{font-size:1.4rem;line-height:1.5}
+.adaArticle p{color:#404854;line-height:1.82;margin-top:12px}
+.adaArticle strong{color:#923b0e;font-weight:650}
+.adaArticle .adaFine,.adaTable caption{font-size:.9rem;color:#5c6571;line-height:1.72;text-align:left}
+.adaArticle details{margin:16px 0 0;background:#f6f8fa;border-radius:10px;border:0;padding:14px 17px}
+.adaArticle summary{cursor:pointer;color:#303a47;font-weight:600;line-height:1.55;font-size:1rem}
+.adaArticle summary:hover{color:#a9390b}
+.adaArticle code{font-size:.94em;padding:1px 4px;border-radius:4px;background:#f2f4f7}
+.adaLayout aside .reference{padding:14px 0}
+.adaLayout .mini .resBody strong,.adaLayout .mini .resBody small{white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+.adaLayout .explain .lessonLink{border-top:1px solid var(--line);padding:15px 0}
+.adaSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:18px 0}
+.adaSteps div{position:relative;display:grid;gap:5px;text-align:center;background:#eef7f5;padding:14px 6px;border-radius:9px}
+.adaSteps div+div:before{content:'→';position:absolute;left:-24px;width:24px;top:calc(50% - 12px);color:#247965}
+.adaSteps span{color:#176e5c;font-size:.865rem}
+.adaSteps b{font-weight:600}
+.adaWell{border:1px solid #e1e6eb;border-radius:13px;padding:20px 22px;margin-top:18px;background:#fcfdfd}
+.adaPicker,.adaStats,.adaLegend{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.adaPicker button{min-height:39px;font-size:.93rem;font-weight:550;padding:5px 14px;border:1px solid #dee2e6;background:white;border-radius:9px}
+.adaPicker button:hover,.adaPicker button[aria-pressed=true]{background:#fff2e9;border-color:#f6b392;color:#a33808}
+.adaLegend{font-size:.86rem;color:#525a65;margin-top:18px;gap:12px 20px}
+.adaLegend span:before{content:'';display:inline-block;height:10px;width:10px;border-radius:3px;background:#12826d;margin-right:6px}
+.adaLegend span+span:before{background:#eb702f}
+.adaBars,.adaTable,.adaStats,.adaTake{font-variant-numeric:tabular-nums}
+.adaBars{display:grid;gap:15px;margin:22px 0}
+.adaBars>div{display:grid;grid-template-columns:122px minmax(40px,1fr) 98px;gap:10px;align-items:center;font-size:.95rem}
+.adaBars.stacked>div{grid-template-columns:132px minmax(40px,1fr) 116px}
+.adaBars i{display:flex;height:14px;overflow:hidden;border-radius:4px;background:#eef1f4}
+.adaBars u{display:block;background:#12826d}
+.adaBars u+u,.adaBars:not(.stacked)>div+div u{background:#eb702f}
+.adaBars b{text-align:right}
+.adaTake{display:flex;align-items:center;gap:18px;border-top:1px solid #e4e8eb;padding-top:16px;line-height:1.7}
+.adaTake b{font-size:1.25rem;white-space:nowrap;color:#a23b0c}
+.adaTake span{font-size:.94rem;color:#3d4854}
+.adaStats{margin:20px 0 14px;gap:7px 22px}
+.adaStats b{margin-left:5px;color:#126d59;font-size:1.22rem}
+.adaTable{width:100%;border-collapse:collapse;font-size:.96rem}
+.adaTable caption{padding-bottom:5px}
+.adaTable :is(td,th){text-align:right;border-bottom:1px solid var(--line);padding:10px 4px}
+.adaTable th{font-weight:550}
+.adaTable th:first-child{text-align:left}
+.adaTable small{margin-left:8px;font-size:.82rem}
+.adaPass{color:#08755c}
+.adaMiss{color:#aa391b}
+@media(max-width:760px){
+ .adaHead h1{font-size:1.63rem}
+ .adaHead p,.adaArticle p{font-size:.965rem}
+ .adaTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:14px 0}
+ .adaTabs a{padding:11px 0;font-size:clamp(.78rem,3.65vw,1rem)}
+ .adaTabs a span{display:none}
+ .adaArticle{padding:20px 16px}
+ .adaArticle h2{font-size:1.2rem}
+ .adaArticle section+section,.adaNext{padding-top:21px;margin-top:21px}
+ .adaLayout,.adaLayout aside{min-width:0}
+ .adaLinks{gap:9px 15px;font-size:.9rem}
+ .adaHead .adaLinks small{font-size:.78rem}
+ .adaSteps{gap:14px}
+ .adaSteps div{padding:10px 0}
+ .adaSteps div+div:before{left:-14px;width:14px;font-size:13px;top:calc(50% - 9px)}
+ .adaSteps b,.adaSteps span{font-size:clamp(.74rem,3.4vw,.88rem)}
+ .adaWell{padding:14px 12px}
+ .adaPicker button{font-size:.875rem;padding:5px 10px}
+ .adaBars{gap:11px;margin:14px 0}
+ .adaBars>div,.adaBars.stacked>div{grid-template-columns:auto auto;font-size:.89rem;gap:6px}
+ .adaBars i{grid-column:1/-1;grid-row:2;height:11px}
+ .adaTake{display:block;padding-top:10px}
+ .adaTake b{display:block;font-size:1.12rem}
+ .adaTable{font-size:.86rem}
+ .adaTable small{margin-left:4px;font-size:.76rem}
+ .adaTable :is(th,td){padding:9px 1px}
+ .adaArticle details{padding:12px}
+ .adaBanner{display:grid;grid-template-columns:auto 1fr;gap:4px 6px;padding:12px 14px;margin:0 0 14px}
+ .adaBanner small{grid-row:1;grid-column:2}
+ .adaBanner b{grid-row:2;grid-column:1/-1;font-size:.92rem}
+ .adaStats{font-size:.88rem;gap:4px 13px}
+ .adaStats b{font-size:1rem}
+}
+@media(max-width:395px){
+ .adaNext{display:grid}
+ .adaTable small{display:block}
+ .adaStats b{margin-left:1px}
+}

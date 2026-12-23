@@ -1,5 +1,7 @@
 const directory=[
+ ['uf','网站','UltraFast Embodied','做评测','拆开 GPU 计算、数据处理和等待，复算加速比。','GR00T 与 Lento · 公开性能数据','在项目页看时间线，再打开原始表。固定 GPU 和模型，分别拿 PyTorch Eager、FlashRT 作基线。检查 Lento 动作间隔是否包含运动执行。','用公开 CSV 的每个任务间隔数加权，复算 Lento 两组平均等待时间。解释为什么动作间隔缩短一半，不代表整局快一倍。',13,'https://ultrafast-embodied.github.io/'],
  ['paper','Skill','具身论文精读','读论文','核对实验条件，判断论文结论能用在哪。','本站原创 · V-JEPA 2 精读',skillExamples.paper.how,skillExamples.paper.prompt,12,skillSource('paper')],
+ ['rua','平台','Open-RUA · 机器人 Agent','跑仿真','比较直接调工具与接入动作模型两种方案。','开源框架 · 可先读接口','打开 README 的 Clean 模式，列出 move、hold、capture_scene、finish。再比较 Direct 与 Hybrid，标明动作由谁生成、结果由谁验证。无需连接真机。','把取出花瓶的任务拆成观察、执行、复核。什么时候需要 capture_scene？什么证据足以调用 finish？列一条应停止并请求协助的情况。',6,'https://github.com/Open-RUA/uni-robot-agent'],
  ['viewer','平台','LeRobot 数据集查看器','看数据','把机器人视频和每帧动作放在一起看。','网页 · 需要加载数据','选一条带视频的抓取轨迹，暂停在夹爪闭合前一帧，再前进几帧，核对夹爪动作与物体高度。','记录同一事件的帧号、相机名、夹爪数值和对应动作。两路视频是否对齐？',11,'https://huggingface.co/spaces/lerobot/visualize_dataset'],
  ['ollama','App','Ollama','学大模型','在本机给推块实验接一个语言模型。','桌面端 · 首次下载模型','先安装应用并启动服务，再到第 8 课复制命令。模型要能装进本机可用内存。','解释同一初态下规则策略和模型策略的第一处分歧。模型看到的是状态 JSON 还是图像？',7,'https://ollama.com/download'],
  ['hello','网站','Hello Agents','学大模型','用中文教程复习记忆、规划和工具调用。','Datawhale · 中文开源教程','从工具使用或记忆章节开始，把其中一个软件工具换成推块动作，补上对新观测的检查。','为什么搜索工具可以重试，而机器人推一下失败后应该先重新观察？给一个反例。',6,'https://github.com/datawhalechina/hello-agents'],
@@ -25,11 +27,11 @@ const dirEntry=t=>`<a class="toolEntry" href="${toolURL(t)}">${toolMark(t)}<span
 const rowTools=keys=>`<div class="rowTools">${keys.map(k=>dirEntry(toolByKey(k))).join('')}</div>`
 const drillMenu=()=>`<div class="benchMenu drillMenu" aria-label="切换练习">${kitList.map((t,i)=>`<a href="${benchURL(t.key)}" class="a${i}">${benchIcon(t,i)}${t.label}</a>`).join('')}</div>`
 let kind='全部',goal='全部',term=''
-const toolWords=t=>[t.type,t.title,t.goal,t.hint,t.org,t.how,t.prompt,skillExamples[t.key]?.keywords,skillNames[t.key]].join(' ')
+const toolWords=t=>[t.type,t.title,t.goal,t.hint,t.org,t.how,t.prompt,skillExamples[t.key]?.keywords,skillNames[t.key],t.key==='rua'?'GPT-Ada Harness 机器人 执行框架':t.key==='uf'?'GPT-Ada GR00T 推理加速 Lento':'' ].join(' ')
 const filteredTools=()=>directory.filter(t=>(kind==='全部'||t.type===kind)&&(goal==='全部'||t.goal===goal)&&matches(toolWords(t),term))
 function dirCards(){
  const list=filteredTools(),cases=list.filter(t=>skillDocs[t.key]),others=list.filter(t=>!skillDocs[t.key])
- return `${caseList(cases)}<div class="resultCount" aria-live="polite">共 ${list.length} 个工具${cases.length?' · 含 '+cases.length+' 个实测案例':''}</div><div class="dirGrid">${others.map(t=>`<article class="panel toolTile"><div class="toolLine">${dirEntry(t)}${saveBtn(t.id)}</div>
+ return `${term.trim()&&matches('GPT-Ada Voyager UltraFast Lento GR00T RUA',term)&&list.some(t=>['uf','rua'].includes(t.key))?adaBanner():''}${caseList(cases)}<div class="resultCount" aria-live="polite">共 ${list.length} 个工具${cases.length?' · 含 '+cases.length+' 个实测案例':''}</div><div class="dirGrid">${others.map(t=>`<article class="panel toolTile"><div class="toolLine">${dirEntry(t)}${saveBtn(t.id)}</div>
  <p>${t.hint}</p><small>${t.org}</small><div class="toolBottom"><a href="${toolURL(t)}">使用方法</a>${ext(t,t.type==='Skill'?'查看原文':'打开工具')}</div></article>`).join('')}</div>${list.length?'':'<div class="empty"><p>没有符合条件的工具。</p><button data-directoryreset>清除筛选</button></div>'}`
 }
 function toolsPage(){
@@ -44,6 +46,8 @@ function toolDetail(t){
  return `<div class="crumb"><a href="#tools">学习工具</a> / ${t.type} / ${t.title}</div><div class="columns sub"><article class="panel prose toolPage"><div class="toolLine">${toolMark(t)}<span>${t.type} · ${t.goal}</span>${saveBtn(t.id)}</div>
  <h1>${t.title}</h1><p>${t.hint}</p><small>${t.org}</small><div class="actions">${ext(t,t.type==='Skill'?'查看官方 SKILL.md':'打开工具','primary')}</div>
  <h2>第一次怎么用</h2><p>${t.how}</p><div class="assignment"><h3>试一试</h3><p>${t.prompt}</p><button data-taskcopy="${t.key}">${icon('copy',16)}复制任务</button></div>
+ ${t.key==='uf'?'<a class="lessonJump" href="#industry/ada/runtime">用站内计时表复算加速比</a>':''}
+ ${t.key==='rua'?'<a class="lessonJump" href="#industry/ada">跟着 GPT-Ada 案例读懂 Harness</a>':''}
  ${['datasets','papers'].includes(t.key)?ext({url:'https://github.com/huggingface/skills'},'Hugging Face Skills 安装指南','original'):''}
  </article><aside><section class="panel explain"><h3>配合这节课</h3>${lessonLink(lessons[t.lesson])}</section><a class="secondary" href="#tools">返回学习工具</a></aside></div>`
 }
