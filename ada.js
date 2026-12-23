@@ -134,7 +134,7 @@ function adaRefresh(k){
 }
 function adaLab(){
  return `<section><h2>只允许再看一次，你选哪一步？</h2>
- <p>把花瓶案例里的“再看一眼”换成读取推块目标。方块只能向右推，目标起初在 300 mm。两组场景在第二推后把目标移到 380 或 100 mm，另两组保持不变。</p>
+ <p>把花瓶案例里的“再看一眼”换成读取推块目标。方块只能向右推，目标起初在 300 mm。第二推后，目标可能前移到 380 mm、后移到 100 mm，也可能保持不变。</p>
  <p><strong>每一步都能看到方块，只改变读取目标的时机。</strong>先猜哪种策略有用，再切换下面的选项。</p>
  <div class="adaWell">${adaPicker('refresh',adaSchedules,'once2','选择目标刷新时机')}<div id="ada-refresh" aria-live="polite">${adaRefresh('once2')}</div></div>
  <p class="adaFine">本站实测 · MuJoCo ${refreshTrial.mujoco} · 4 个固定场景 × 5 种策略。读取次数按四局合计，不计初始观测。这里没有模拟读取耗时，也没有调用 GPT-Ada。</p>
@@ -157,7 +157,7 @@ function adaPage(k){
  <div class="adaLinks">${adaRaw('z5','知乎回答与评论')}${adaRaw('ada_cn','OpenAI 官方演示')}<small>2026.12.23 核对</small></div></div>
  <div class="adaTabs" role="navigation" aria-label="GPT-Ada 专题">${Object.entries(adaSections).map(([key,v],i)=>`<a href="${adaUrl(key)}" ${key===k?'aria-current="page"':''}><span>0${i+1}</span>${v}</a>`).join('')}</div>
  <div class="columns sub adaLayout"><article class="panel adaArticle">${content()}
- <div class="adaLinks adaNext"><a class="primary" href="${adaUrl(next)}">${k==='lab'?'回看演示':'下一步 · '+adaSections[next]} →</a><button class="secondary" data-ada-act="prompt">${icon('copy',16)}复制 Codex 练习题</button></div></article>
+ <div class="adaLinks adaNext"><a class="primary" href="${adaUrl(next)}">${k==='lab'?'回看演示':'下一步 · '+adaSections[next]}</a><button class="secondary" data-ada-act="prompt">${icon('copy',16)}复制 Codex 练习题</button></div></article>
  <aside><section class="panel explain"><h3>学完试着做</h3><p>${what}</p>${lessonLink(lessons[course])}${dirEntry(toolByKey(tool))}</section>
  <section class="panel explain"><h3>原文与数据</h3>${refs(adaRefs[k],true)}</section></aside></div>`
 }

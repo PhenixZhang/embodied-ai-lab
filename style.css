@@ -197,7 +197,6 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
 .adaBanner span,.adaTag{display:inline-flex;align-items:center;gap:7px;color:#ab400b;font-size:.91rem;font-weight:700}
 .adaBanner b{font-size:.97rem;font-weight:600}
 .adaBanner small{margin-left:auto;color:#ab400b;white-space:nowrap}
-.adaBanner small:after{content:' →'}
 #hits .adaBanner,.prose .adaBanner{margin-top:20px}
 .adaFeature .caseRow{display:flex;align-items:center}
 .adaFeature p+p{margin-top:8px}
@@ -206,7 +205,7 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
 .adaLinks{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:18px;font-size:.94rem}
 .adaHead .adaLinks{margin-top:9px}
 .adaLink,.adaLinks a:not(.primary){color:#ab400b;font-weight:580}
-.adaLink:after{content:' ↗';font-size:.8em}
+.adaLink{text-decoration:underline;text-decoration-color:#ebc4af;text-underline-offset:4px}
 .adaLink:hover,.adaLinks a:not(.primary):hover{text-decoration:underline;text-underline-offset:4px}
 .adaTabs{display:flex;align-items:stretch;gap:36px;margin:18px 0 20px;border-bottom:1px solid #dcdee2}
 .adaTabs a{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#505764;padding:14px 2px;border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -260,20 +259,20 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
 .adaMiss{color:#aa391b}
 @media(max-width:760px){
  .adaHead h1{font-size:1.63rem}
- .adaHead p,.adaArticle p{font-size:.965rem}
+ .adaHead p,.adaArticle p{font-size:1rem}
  .adaTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:14px 0}
- .adaTabs a{padding:11px 0;font-size:clamp(.78rem,3.65vw,1rem)}
+ .adaTabs a{padding:11px 0;font-size:clamp(.875rem,3.65vw,1rem)}
  .adaTabs a span{display:none}
  .adaArticle{padding:20px 16px}
  .adaArticle h2{font-size:1.2rem}
  .adaArticle section+section,.adaNext{padding-top:21px;margin-top:21px}
  .adaLayout,.adaLayout aside{min-width:0}
  .adaLinks{gap:9px 15px;font-size:.9rem}
- .adaHead .adaLinks small{font-size:.78rem}
+ .adaHead .adaLinks small{font-size:.875rem}
  .adaSteps{gap:14px}
  .adaSteps div{padding:10px 0}
  .adaSteps div+div:before{left:-14px;width:14px;font-size:13px;top:calc(50% - 9px)}
- .adaSteps b,.adaSteps span{font-size:clamp(.74rem,3.4vw,.88rem)}
+ .adaSteps b,.adaSteps span{font-size:.875rem}
  .adaWell{padding:14px 12px}
  .adaPicker button{font-size:.875rem;padding:5px 10px}
  .adaBars{gap:11px;margin:14px 0}
@@ -281,7 +280,7 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
  .adaBars i{grid-column:1/-1;grid-row:2;height:11px}
  .adaTake{display:block;padding-top:10px}
  .adaTake b{display:block;font-size:1.12rem}
- .adaTable{font-size:.86rem}
+ .adaTable{font-size:.875rem}
  .adaTable small{margin-left:4px;font-size:.76rem}
  .adaTable :is(th,td){padding:9px 1px}
  .adaArticle details{padding:12px}
