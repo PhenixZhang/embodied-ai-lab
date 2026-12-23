@@ -10,12 +10,48 @@
 - 准备转岗面试，可以按 24 小时路线走完六个阶段。每个阶段都有示例与验收标准，最终整理出项目仓库和面试讲稿。
 - 想看世界模型如何影响动作选择，可以直接试 [第 13 课的 JEPA 小实验](https://phenixzhang.github.io/embodied-ai-lab/#lesson/13)。先改方块颜色，再改速度，最后用不同阻尼的仿真记录核对第五次推进动作。
 
-## 学习工具
+## 用 Codex 跑两个实测案例
 
-按读论文、看数据、学大模型、跑仿真和做评测筛选 16 项工具。两个自制 Skill 均可下载或复制给模型使用。
+[学习工具](https://phenixzhang.github.io/embodied-ai-lab/#tools) 中有 16 个工具，可按读论文、看数据、学大模型、跑仿真和做评测筛选。两份原创 Skill 都包含完整的说明、Codex 配置和辅助脚本。
 
-- [具身论文精读](skills/embodied-paper-review/SKILL.md) 用任务、数据、预测目标和实验条件核对研究结论。
-- [机器人轨迹复盘](skills/robot-trajectory-review/SKILL.md) 根据脱敏轨迹定位第一次决策分歧，提出可复现的对照实验。
+| Skill | 从案例开始 | 下载与源码 |
+| --- | --- | --- |
+| 具身论文精读 | [核对 V-JEPA 2 的抓取与抓放成功率](https://phenixzhang.github.io/embodied-ai-lab/#tools/item/paper) | [完整 ZIP](https://phenixzhang.github.io/embodied-ai-lab/embodied-paper-review.zip) · [源码](skills/embodied-paper-review) |
+| 机器人轨迹复盘 | [检查低阻尼下的第五推](https://phenixzhang.github.io/embodied-ai-lab/#tools/item/trace) | [完整 ZIP](https://phenixzhang.github.io/embodied-ai-lab/robot-trajectory-review.zip) · [源码](skills/robot-trajectory-review) |
+
+### 安装与升级
+
+把下面的内容粘贴到 Codex 里发送。只想安装一个时，保留对应的 GitHub 地址即可。
+
+```text
+请用 $skill-installer 从以下 GitHub 路径安装 Skill，保留完整目录和 scripts、agents 子目录。若已有同名版本，先对比差异并备份旧版，保留我的本地修改。安装后核对脚本，告诉我实际安装路径和调用方式。
+https://github.com/PhenixZhang/embodied-ai-lab/tree/main/skills/embodied-paper-review
+https://github.com/PhenixZhang/embodied-ai-lab/tree/main/skills/robot-trajectory-review
+```
+
+手动安装时，[下载两项合集](https://phenixzhang.github.io/embodied-ai-lab/embodied-skills.zip)，把解压后的两个同名文件夹放到用户主目录的 `.agents/skills/` 下。确认 `~/.agents/skills/embodied-paper-review/SKILL.md` 和 `~/.agents/skills/robot-trajectory-review/SKILL.md` 存在，保留各自的 `scripts` 和 `agents`。升级时请先把旧版备份到技能目录之外，再替换原位置的整份目录。
+
+安装后新开对话，输入 `$` 查看是否已识别。若列表没有刷新，可重启 Codex。详见 [Codex Skills 官方文档](https://developers.openai.com/codex/skills/)。
+
+### 案例一 · V-JEPA 2 论文精读
+
+下载 [V-JEPA 2 v1](https://arxiv.org/pdf/2506.09985v1)，另存为 `V-JEPA-2.pdf`，在 Codex 中打开所在文件夹。PDF 检索脚本依赖 PyMuPDF，无需模型权重。
+
+```text
+用 $embodied-paper-review 精读 V-JEPA-2.pdf，核对图 10、表 2、表 3 和附录 B.2，解释抓杯与抓放杯子的目标提示、成功次数和分母。找出一处正文结论的例外，给一个能在离线数据上验证的实验。
+```
+
+按[图 10 和表 2](https://arxiv.org/pdf/2506.09985v1#page=14)换算，两间实验室合计单独抓杯为 **13/20**，抓放杯子为 **16/20**。抓放由三张目标图分段引导。两项条件不同，不能把 80% 当作只给最终目标图时的成功率。这里核对的是论文原表，本项目没有独立运行模型和真机。
+
+### 案例二 · 工坊推块轨迹
+
+下载并解压[工坊实验包](https://phenixzhang.github.io/embodied-ai-lab/rail-lab.zip)。打开包含 `traces.json`、`retreat.json` 的目录。Python 3 标准库即可校验日志，等时对照需要使用安装了 MuJoCo 3.3.7 的环境。
+
+```text
+用 $robot-trajectory-review 复盘 traces.json 和 retreat.json，按初态、阻尼和目标变化配对，找出首次动作分歧和不可恢复的时刻。请检查工坊虚拟环境，用 branch_rail.py 验证低阻尼第 5 步的接触情况，对照等时等待，分开报告日志推断和仿真结果。
+```
+
+8 局 49 步中，固定计划通过 **1/4**，规则反馈通过 **3/4**。低阻尼时，第五步小推与原地等待 400 毫秒的末位置均为 **292.007 mm**，两组都没有接触。实验包的 `results` 目录附带 49 步核对表、等时对照结果和改变移标时机的 16 局补充实验。结果仅适用于这一仿真设置。
 
 ## 先做一次闭环实验
 

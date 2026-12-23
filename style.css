@@ -113,3 +113,80 @@ progress::-webkit-progress-bar{background:#e8ebef}progress::-webkit-progress-val
 @media(max-width:760px){.mapBar{padding-top:14px}.mapTrack{margin:15px 0 11px;padding-bottom:10px;row-gap:10px}.planTitle{margin-bottom:6px}.mapTop p{font-size:.935rem}.stageDetail{gap:15px}.unit{padding-block:10px}.mapTrack li:nth-child(3n+1){clear:left}}
 @media(max-width:420px){.mapTrack small{font-size:.75rem}.mapTrack .passed small{max-width:90px}.mapBar progress{width:40px}.mapCTA{gap:9px}.mapCTA .primary{font-size:.95rem}.mapCTA small{font-size:.82rem}}
 .simulationKey{margin:0 0 13px}.simulationKey table{width:100%;min-width:490px;border-collapse:collapse;margin-bottom:12px;font-size:.91rem}.simulationKey :is(th,td){padding:9px 5px;text-align:left;border-bottom:1px solid var(--line)}.simulationKey td:last-child{font-weight:650;color:var(--mint)}.simulationKey .tableWrap{overflow-x:auto}
+/* Codex Skill examples */
+.case-paper{--case:#b9470e;--pale:#fff0e4;--meter:#fc782e}
+.case-trace{--case:#126955;--pale:#e5f7f1;--meter:#20a787}
+.caseRow,.caseName,.caseLinks,.caseLinks a,.caseAction,.caseTag{display:flex;align-items:center}
+.caseRow{justify-content:space-between;gap:12px}
+.caseShelf{margin:26px 0}
+.caseShelf>.caseRow{flex-wrap:wrap;margin-bottom:14px}
+.caseShelf h2{font-size:1.23rem}
+.caseGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,428px),1fr));gap:16px}
+.caseCard{padding:19px 23px 13px;display:flex;flex-direction:column;min-width:0}
+.caseName{gap:10px;min-width:0;font-weight:620;line-height:1.55}
+.caseName>span{background:var(--pale);color:var(--case);border-radius:10px;height:36px;width:36px;display:grid;place-items:center;flex:none}
+.caseName small{color:var(--muted);font-weight:400;margin-left:4px}
+.caseCard h3{font-size:1.25rem;margin:14px 0 0}
+.caseCard p{color:#505862;line-height:1.65;flex:1;margin-bottom:16px}
+.caseBars{display:grid;gap:8px;margin:16px 0;font-size:.92rem;max-width:650px}
+.caseBars>div{display:grid;gap:15px;align-items:center;grid-template-columns:4.3em 1fr 4.1em}
+.caseBars b{font-size:.96rem;font-variant-numeric:tabular-nums;text-align:right}
+.caseBars i,.caseBars u{height:9px;border-radius:8px;background:#f2f3f5;display:block}
+.caseBars u{background:#a0aaba}
+.caseBars>div+div u{background:var(--meter)}
+.caseLinks{gap:6px 20px;flex-wrap:wrap;font-weight:570;color:#454e5a;font-size:.92rem}
+.caseLinks a,.caseLinks button,.caseAction{gap:6px;min-height:36px}
+.caseLinks .caseVisit{color:var(--case);font-weight:680;margin-right:auto}
+.caseLinks .caseVisit:hover,.caseAction:hover,.caseLinks a:not(.secondary):hover{text-decoration:underline}
+.caseCard .caseLinks{border-top:1px solid var(--line);padding-top:9px}
+.skillLayout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:20px 24px;align-items:start}
+.skillLayout aside{grid-area:1/2/3/3;min-width:0}
+.skillLayout :is(.caseRead,.caseStart){min-width:0;padding:26px 32px;overflow-wrap:anywhere}
+.skillLayout h1{font-size:1.95rem;margin:14px 0 5px}
+.skillLayout h2{margin:8px 0 20px;font-size:1.57rem}
+.skillLayout h3{font-size:1.1rem}
+.skillLayout p{color:#434c58;line-height:1.78}
+.skillLayout :is(.caseFold,.caseRead)>p{margin:8px 0 12px}
+.skillLayout strong{color:#222930}
+.skillLayout .caseNote{font-size:.92rem;color:#5d6671;margin:14px 0 0}
+.mainInstall{margin:20px 0 10px}
+.mainInstall :is(.primary,.secondary){font-size:1rem;min-height:43px;padding:0 16px}
+.mainInstall .primary{background:#c7490d}
+.mainInstall .primary:hover{background:#b03f09}
+.skillLayout code{font: .92em/1.6 ui-monospace,Menlo,monospace;background:#f3f4f7;color:#232b37;padding:2px 5px;border-radius:4px;white-space:normal}
+.caseFold{padding:14px 0 0;margin:16px 0 0;border-width:1px 0 0 0;border-radius:0}
+.caseFold summary{color:#505969;font-size:.94rem}
+.caseFold pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.caseTag,.caseAction,.caseRead .caseLinks{color:var(--case);font-weight:620;gap:6px 16px;font-size:.94rem}
+.caseAction{display:inline-flex;gap:6px;line-height:1.55}
+.caseRead h3{margin:24px 0 9px}
+.caseRead h3:first-of-type{margin-top:12px}
+.casePrompt{background:var(--pale);border-radius:12px;padding:15px 18px 10px}
+.casePrompt .caseAction{margin-top:4px}
+.caseRead .caseBars{margin:17px 0 22px}
+.caseRead table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:14px 0 18px;font-size:.94rem}
+.caseRead caption{text-align:left;font-size:.89rem;color:var(--muted);padding-bottom:10px}
+.caseRead :is(td,th){padding:11px 9px;border-bottom:1px solid var(--line);text-align:right}
+.caseRead th:first-child{text-align:left}
+.caseRead tbody th{font-weight:500}
+.caseRead thead{background:#f5f7f9}
+@media(max-width:980px){
+ .skillLayout{grid-template-columns:1fr}
+ .skillLayout aside{grid-area:auto;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .caseGrid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .skillLayout aside{grid-template-columns:1fr}
+ .caseCard{padding:16px 17px 10px}.caseCard h3{font-size:1.1rem;margin-top:12px}
+ .caseName{display:grid;grid-template-columns:auto 1fr;gap:0 10px;font-size:1rem}.caseName>span{grid-row:span 2}.caseName small{margin:1px 0 0;font-size:.85rem}
+ .caseBars{margin:13px 0}
+ .caseShelf{margin:20px 0}.caseShelf>.caseRow{gap:4px;margin-bottom:9px}
+ .caseLinks{gap:5px 12px;font-size:.89rem}
+ .skillLayout :is(.caseRead,.caseStart){padding:17px}
+ .skillLayout h1{font-size:1.6rem}.skillLayout h2{font-size:1.3rem}
+ .mainInstall :is(.primary,.secondary){font-size:.91rem;padding:0 11px}
+ .casePrompt{padding:13px}
+ .caseRead :is(td,th){padding:10px 5px}
+ .caseRead table{font-size:.875rem}
+}
+@media(max-width:375px){.caseCard .caseLinks{gap:2px 10px}.caseCard .caseLinks svg{display:none}.mainInstall{gap:6px 8px}.mainInstall :is(.primary,.secondary){padding:0 8px}}

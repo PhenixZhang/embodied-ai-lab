@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器人轨迹复盘"
+  short_description: "对照机器人执行日志，定位动作分歧、不可恢复时刻与误报成功"
+  default_prompt: "用 $robot-trajectory-review 复盘这组轨迹，比较各策略的关键决策，并给出可复现的回归用例。"
