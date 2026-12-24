@@ -31,8 +31,8 @@ const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const icon=(name,size=18)=>`<svg class="ico ${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const idx=n=>('0'+(n+1)).slice(-2)
-const navs={home:'学习地图',industry:'行业观察',tools:'学习工具',lab:'实战工坊',library:'资料库'}
-const titles={...navs,fast:'5 小时上手',jobs:'岗位地图',saved:'我的收藏'}
+const navs={home:'算法地图',industry:'行业观察',tools:'学习工具',lab:'实战工坊',library:'资料库'}
+const titles={...navs,courses:'课程归档',fast:'5 小时上手',jobs:'岗位地图',saved:'我的收藏'}
 const KEY='embodied.lab.user.1'
 let state={done:[],saved:[],notes:{},last:0}
 try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
@@ -45,10 +45,10 @@ const isDone=i=>state.done.includes(i)
 const lessonURL=i=>`#lesson/${i+1}`
 const stageName=i=>'阶段 '+idx(i)
 function header(){
- const here=drill?'lab':['lesson','fast'].includes(page)?'home':page==='jobs'?'industry':page
+ const here=drill?'lab':['lesson','fast','courses'].includes(page)?'home':page==='jobs'?'industry':page
  $('#head').innerHTML=`<div class="wrap navline"><a href="#home" class="brand"><img width="38" height="38" alt="" src="art/logo.svg">具身研习所</a>
  <nav>${Object.entries(navs).map(([k,v])=>`<a href="#${k}" ${here===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
- <div class="tools"><button class="searchOpen" data-act="search" aria-label="搜索课程、工具和资料">${icon('search',19)}<span>搜索课程、工具和资料</span><kbd>⌘ K</kbd></button><a href="#saved" class="saved ${page==='saved'?'active':''}">${icon('save',20)}我的收藏</a></div></div>`
+ <div class="tools"><button class="searchOpen" data-act="search" aria-label="搜索算法、课程和资料">${icon('search',19)}<span>搜索算法、课程和资料</span><kbd>⌘ K</kbd></button><a href="#saved" class="saved ${page==='saved'?'active':''}">${icon('save',20)}我的收藏</a></div></div>`
 }
 function saveBtn(id){
  const saved=state.saved.includes(id)
@@ -57,7 +57,7 @@ function saveBtn(id){
 const badges={'GitHub':'GH','招聘':'聘','知乎':'知','飞书':'飞','视频':'▶','技术博客':'文','平台文档':'HF','论文':'arXiv'}
 function badge(s){
  let b=badges[s.type],c='s'+Object.keys(badges).indexOf(s.type)
- if(s.id==='ada_behavior'){b='B';c='sm'}else if(s.id==='er'){b='G';c='sg'}else if(s.id==='ms'||s.id==='mj'){b='MJ';c='sm'}
+ if(['camera_model','ik','se3'].includes(s.id)){b=s.id==='camera_model'?'CV':'MR';c='sm'}else if(s.id==='ada_behavior'){b='B';c='sm'}else if(s.id==='er'){b='G';c='sg'}else if(s.id==='ms'||s.id==='mj'){b='MJ';c='sm'}
  else if(['pi','ollama','sky'].includes(s.id)){b=s.id==='pi'?'π':'◎';c='sk'}
  else if(s.id==='smol'||b==='HF'){b='🤗';c='sh'}
  if(s.type==='GitHub')b='<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.1.78-.25.78-.54v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.53-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.13c0 .3.21.65.8.54A11.5 11.5 0 0 0 12 .7Z"/></svg>'
@@ -83,7 +83,7 @@ const sprint=[
  ['接入模型','模型对照记录','给模型一次改计划的机会','用相同初态对照规则和模型。保留一次偏离目标的记录，标出原因。','没有本地模型时可以先回放两种策略，用待测标记区分计划和实测。']
 ].map(([short,output,desc,pass,example],i)=>({short,output,desc,pass,example,i,lessons:[lessons[fastIds[i]]],tools:stages[lessons[fastIds[i]].stage].tools}))
 const completeStage=s=>s.lessons.every(l=>isDone(l.i))
-const routeURL=(short,i)=>(short?'#fast':'#home')+(i==null?'':'/'+(i+1))
+const routeURL=(short,i)=>(short?'#fast':'#courses')+(i==null?'':'/'+(i+1))
 const routeLesson=(i,short)=>lessonURL(i)+(short?'/fast':'')
 const pathIndex=(i,short)=>short?fastIds.indexOf(i):lessons[i].stage
 function routeMap(short=false){
@@ -101,7 +101,7 @@ function routeMap(short=false){
  const [exercise,exerciseLabel]=mapExercise(selected,short)
  const guide=(short?fastMoves:firstMoves)[i]
  const guideText=finished?'课程都完成了。按验收标准检查作品，再导出学习记录。':short?'用 5 节课跑通推块实验，让模型根据反馈改计划。':'选一站开始学习，做出能在面试中演示的机器人项目。'
- return `<div class="mapTop"><div><h1>具身智能学习地图</h1><p>${guideText} <button data-act="guide" class="pickRoute">我该从哪开始？</button></p></div>
+ return `<div class="mapTop"><div><h1>课程归档</h1><p>${guideText} <button data-act="guide" class="pickRoute">我该从哪开始？</button></p></div>
  <div class="switcher" aria-label="学习路线">${mode(false,'完整路线 · 24 小时')}${mode(true,'快速上手 · 5 小时')}</div></div>
  <section class="road panel" aria-label="学习地图">
  ${mapToolbar(count,track.length)}
@@ -114,7 +114,11 @@ function routeMap(short=false){
  <div class="miniHead"><h2>${short?'本课':'本阶段'}推荐工具</h2><a href="#tools">全部学习工具</a></div>${rowTools(selected.tools)}
  <div class="atlasExtra">${adaBanner()}</div>`
 }
-function home(){return routeMap(false)}
+function home(){
+ const [,id,fault]=location.hash.split('/')
+ return atlasHome(id,fault)
+}
+function courses(){return routeMap(false)}
 function fast(){return routeMap(true)}
 function intro(k,title,desc){return `<div class="pageIntro"><h1>${title}</h1><p>${desc}</p></div>`}
 function codeBox(k){return `<div class="code"><button data-copy="${k}">${icon('copy',15)}复制</button><pre><code>${esc(snippets[k])}</code></pre></div>`}
@@ -164,7 +168,7 @@ function lesson(){
  const l=lessons[num],s=stages[l.stage],i=pathIndex(num,quick)
  state.last=num;persist()
  const helper=toolByKey(['hello','paper','aminer','viewer','mujoco','viewer','hello','ollama','rerun','papers','libero','datasets','jepa','rerun','compass','trace','zotero','trace'][num])
- return `<div class="crumb"><a href="${routeURL(quick,i)}">学习地图</a> / ${quick?'5 小时上手':stageName(l.stage)+' · '+s.name} / 第 ${quick?i+1:l.i+1} 课</div>
+ return `<div class="crumb"><a href="${routeURL(quick,i)}">课程目录</a> / ${quick?'5 小时上手':stageName(l.stage)+' · '+s.name} / 第 ${quick?i+1:l.i+1} 课</div>
  <div class="columns reader"><article class="panel prose"><div class="lead"><small>${l.min} 分钟</small> <small>·</small> <small>${l.refs.length} 份资料</small></div>
  <h1>${l.title}</h1><div class="takeaway"><b>重点</b><p>${l.intro}</p></div>${lessonSteps(l)}${num===1?adaBanner():[6,13].includes(num)?adaBanner("runtime"):[8,14].includes(num)?adaBanner("lab"):""}
  <div class="assignment"><h3>${icon('flag')}动手做</h3><p>${l.task}</p>
@@ -186,11 +190,11 @@ function industry(){return intro('','行业观察','从 GPT-Ada 等五个案例�
  `<div class="columns sub"><section class="observations">${adaFeature()}${industryEntries.map(([title,id,main,tag,reply,act,r,n],i)=>`<article class="panel essay"><div class="row">${ext(src[id],src[id].org+' · 知乎原文','original')}${saveBtn(id)}</div><h2>${title}</h2><p>${main}</p><details ${i===0?'open':''}><summary>${tag}</summary><p>${reply}</p>${links(r)}</details><div class="tryNow"><b>怎么验证</b><p>${act}</p><a href="${lessonURL(n)}">${i===0?'试试颜色与速度实验':lessons[n].title}</a></div></article>`).join('')}</section>
  <aside><section class="panel explain"><h3>哪些岗位用得上？</h3><p>对照小鹏、智元和自变量的公开招聘要求，选出值得补的技能。</p><a class="primary" href="#jobs">看岗位要求</a></section><section class="panel explain"><h3>读论文时一起用</h3>${dirEntry(toolByKey('paper'))}${dirEntry(toolByKey('aminer'))}</section><small>SkyDive、世界模型和具身综述三篇的评论选读于 2026 年 12 月 21 日。12 月 22 日查看 JEPA 专栏时，页面暂无公开评论。</small></aside></div>`}
 function jobs(){return intro('CAREER MAP','社招岗位地图','从三份招聘要求里找出能复用的经验。岗位是否仍在招聘，请以原文为准。')+
- `<div class="jobsPath"><a href="#home" class="jobsMap">${icon("route")}学习地图</a><span>选好岗位后，从对应阶段开始准备作品。</span><button data-act="guide" class="pickRoute">帮我选起点</button></div><div class="jobGrid">${[
+ `<div class="jobsPath"><a href="#home" class="jobsMap">${icon("route")}算法地图</a><span>选好岗位后，从对应阶段开始准备作品。</span><button data-act="guide" class="pickRoute">帮我选起点</button></div><div class="jobGrid">${[
  ['xp','优先对照','交互式后训练、工具使用、长程决策与数据质量。已有的 VLM 训练和 Agent 经验可以直接关联。','对照使用新旧观测的两组轨迹，演示如何把错误片段改成纠正示例。','你如何判断任务完成？何时放弃旧记忆？',8,2],
  ['agi','系统落地','职责跨越数据管线、仿真、评测、Agent 记忆与重规划，涉及从仿真到真机的完整交付。','带上能回放失败的测试脚本，标明版本。说清相机标定、时钟同步和真机部署中自己做过的部分。','仿真能复现的失败，真机有哪些额外变量？',14,1],
  ['x2','评测方向','该岗位偏测试开发，关注分层场景、连续动作、端到端时延和纠偏。岗位要求 3 年以上相关算法评测经验，四年总工龄需拆开看。','整理一组回归用例，写清改动、通过条件、总局数和失败原因。','一次控制回归怎样触发版本拦截？',16,4]
- ].map(([id,tag,t,w,q,n,target],i)=>`<article class="panel job a${i}"><span class="stageTag">${tag}</span><h2>${src[id].title}</h2><small>${src[id].org}</small><p>${t}</p><h3>面试时带什么</h3><p>${w}</p><h3>可能被问到</h3><p>${q}</p><div class="actions">${ext(src[id],'岗位原文','primary')}<a href="${lessonURL(n)}">相关课程</a>${saveBtn(id)}</div><a class="jobStage" href="${routeURL(false,target)}">${icon("route",17)}学习地图 · ${stages[target].short}</a></article>`).join('')}</div><div class="panel essay"><h2>联系团队前，先查清交付条件</h2><p>上面的飞书职位取自企业招聘页的公开索引，实际任职要求、在招状态与工作地点以最新原页为准。反向面试时，询问失败轨迹如何回收、真机排期怎样分配、谁有权判定动作完成，以及最近一次模型上线前的回归标准。</p><a class="lessonJump" href="#industry">${icon('book')}返回行业观察</a></div>`}
+ ].map(([id,tag,t,w,q,n,target],i)=>`<article class="panel job a${i}"><span class="stageTag">${tag}</span><h2>${src[id].title}</h2><small>${src[id].org}</small><p>${t}</p><h3>面试时带什么</h3><p>${w}</p><h3>可能被问到</h3><p>${q}</p><div class="actions">${ext(src[id],'岗位原文','primary')}<a href="${lessonURL(n)}">相关课程</a>${saveBtn(id)}</div><a class="jobStage" href="${routeURL(false,target)}">${icon("route",17)}配套课程 · ${stages[target].short}</a></article>`).join('')}</div><div class="panel essay"><h2>联系团队前，先查清交付条件</h2><p>上面的飞书职位取自企业招聘页的公开索引，实际任职要求、在招状态与工作地点以最新原页为准。反向面试时，询问失败轨迹如何回收、真机排期怎样分配、谁有权判定动作完成，以及最近一次模型上线前的回归标准。</p><a class="lessonJump" href="#industry">${icon('book')}返回行业观察</a></div>`}
 function matches(s,q){return s.toLowerCase().includes(q.trim().toLowerCase())}
 function library(saved){
  const items=saved?state.saved.map(id=>src[id]).filter(Boolean):sources
@@ -253,16 +257,16 @@ function pop(title,html){
 }
 function showSearch(){
  const q=$('#globalq').value.trim(),ls=lessons.filter(l=>matches([l.title,l.intro,stages[l.stage].name,...l.parts.flat()].join(' '),q)),rs=sources.filter(s=>matches([s.title,s.hint,s.org,s.type].join(' '),q))
- const kt=(q&&matches('GPT-Ada GPT Ada Voyager 所了个长 UltraFast GR00T Lento RSI 推理加速 RUA 观察时机',q)?adaBanner():'')+dirSearch(q)+benchSearch(q)
- $('#hits').innerHTML=q?`${kt}${ls.length?'<h3>课程</h3>'+ls.map(lessonLink).join(''):''}${rs.length?'<h3>资料</h3>'+refs(rs.map(s=>s.id)):''}${kt||ls.length+rs.length?'':'<p>没有找到匹配的课程、工具或资料</p>'}`:`<h3>推荐搜索</h3><div class="chips">${['GPT-Ada','JEPA','Skill','VLA','大模型','MuJoCo','工具调用','社招','飞书'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div>`
+ const kt=algoSearch(q)+(q&&matches('GPT-Ada GPT Ada Voyager 所了个长 UltraFast GR00T Lento RSI 推理加速 RUA 观察时机',q)?adaBanner():'')+dirSearch(q)+benchSearch(q)
+ $('#hits').innerHTML=q?`${kt}${ls.length?'<h3>课程</h3>'+ls.map(lessonLink).join(''):''}${rs.length?'<h3>资料</h3>'+refs(rs.map(s=>s.id)):''}${kt||ls.length+rs.length?'':'<p>没有找到匹配的课程、工具或资料</p>'}`:`<h3>推荐搜索</h3><div class="chips">${['Flow Matching','模仿学习','GPT-Ada','JEPA','Skill','VLA','大模型','MuJoCo','工具调用','社招','飞书'].map(t=>`<button data-q="${t}">${t}</button>`).join('')}</div>`
 }
 function search(){
- pop('搜索课程、工具和资料',`<label class="input">${icon('search')}<input id="globalq" autocomplete="off" type="search" placeholder="课程、学习工具、论文或岗位" aria-label="全站搜索"></label><div id="hits"></div>`)
+ pop('搜索算法、课程和资料',`<label class="input">${icon('search')}<input id="globalq" autocomplete="off" type="search" placeholder="算法、课程、工具或论文" aria-label="全站搜索"></label><div id="hits"></div>`)
  $('#globalq').focus();showSearch()
 }
 function notes(){
  const entries=lessons.filter(l=>state.notes[l.i]?.trim())
- pop('学习笔记',(entries.map(l=>`<a href="${lessonURL(l.i)}" class="noted"><b>${l.title}</b><p>${esc(state.notes[l.i])}</p></a>`).join('')||`<div class="empty"><p>在每节课末尾记录实验结果，笔记将汇总在这里。</p><a href="${lessonURL(lessons.find(l=>!isDone(l.i))?.i??0)}">进入课程</a></div>`)+`<button class="secondary" data-act="export">${icon('download')}导出进度、笔记与收藏</button>`)
+ pop('学习笔记',(entries.map(l=>`<a href="${lessonURL(l.i)}" class="noted"><b>${l.title}</b><p>${esc(state.notes[l.i])}</p></a>`).join('')||`<div class="empty"><p>在算法地图中点击「记录当前实验」，或在课程末尾写笔记，都能在这里查看。</p><a href="${lessonURL(lessons.find(l=>!isDone(l.i))?.i??0)}">进入课程</a></div>`)+`<button class="secondary" data-act="export">${icon('download')}导出进度、笔记与收藏</button>`)
 }
 function referenceURL(id){
  if(!id.startsWith('tool-'))return src[id].url
@@ -273,27 +277,31 @@ function exportMd(){
  const md='# 具身研习所 · 学习记录\n\n'+lessons.map(l=>`- [${isDone(l.i)?'x':' '}] ${l.title}\n\n${state.notes[l.i]||''}`).join('\n\n')+'\n\n## 收藏\n\n'+state.saved.map(id=>`- [${src[id].title}](${referenceURL(id)})`).join('\n')
  const a=document.createElement('a');a.download='具身研习所-学习记录.md';a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-let pendingStop=''
+let pendingStop='',atlasTarget=''
 function render(reset=true){
  stop();modal.close()
  let [name,n,mode]=location.hash.slice(1).split('/')
+ if(name==='home'&&/^[1-6]$/.test(n||''))name='courses'
  page=Object.hasOwn(titles,name)||name==='lesson'?name:'home';num=Math.max(0,Math.min(17,(parseInt(n)||1)-1))
  quick=mode==='fast'&&fastIds.includes(num)
  drill=page==='tools'&&kitList.some(t=>t.key===n)
  const adaView=page==='industry'&&n==='ada'?(Object.hasOwn(adaSections,mode)?mode:'read'):''
  const picked=page==='tools'&&n==='item'&&toolByKey(mode)
  if(reset){query='';filter='全部';step=0}
- document.title=(adaView?'GPT-Ada · '+adaSections[adaView]:page==='lesson'?lessons[num].title:page==='home'?'具身智能学习地图':picked?picked.title:titles[page])+' · 具身研习所'
+ document.title=(adaView?'GPT-Ada · '+adaSections[adaView]:page==='lesson'?lessons[num].title:page==='home'?(topicById(n)?.name||'具身智能算法地图'):picked?picked.title:titles[page])+' · 具身研习所'
  header()
- $('#app').innerHTML=({home,fast,lesson,industry:()=>adaView?adaPage(adaView):industry(),jobs,lab,tools:()=>drill?toolkit():picked?toolDetail(picked):toolsPage(),library:()=>library(false),saved:()=>library(true)})[page]()
- if(page==='home'||page==='fast')setupMap()
+ $('#app').innerHTML=({home,courses,fast,lesson,industry:()=>adaView?adaPage(adaView):industry(),jobs,lab,tools:()=>drill?toolkit():picked?toolDetail(picked):toolsPage(),library:()=>library(false),saved:()=>library(true)})[page]()
+ if(page==='home')mountAtlas()
+ if(page==='courses'||page==='fast')setupMap()
  if(adaView)mountAda(adaView)
  if(drill)mountBench()
  if($('#motionResult'))jepaRender()
  if(page==='lab'){draw();timing()}if($('#libq')){$('#libq').value=query;showLib()}
- if(pendingStop===location.hash&&pendingStop&&$('#stageDetail'))revealStop()
+ if(page==='home'&&atlasTarget)focusAtlasTarget(atlasTarget)
+ else if(pendingStop===location.hash&&pendingStop&&$('#stageDetail'))revealStop()
  else if(reset)window.scrollTo(0,0)
  pendingStop=''
+ atlasTarget=''
 }
 window.addEventListener('hashchange',()=>render())
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}})
@@ -311,7 +319,11 @@ document.addEventListener('click',async e=>{
  const a=e.target.closest('a')
  if(a?.getAttribute('href')?.startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   modal.close()
-  if(a.matches('.mapPoint,[data-guide-link]')){
+  if(a.matches('.kTopic,.kNeighbor,.kSearchHit,.kStep,.kFault,.kClear')){
+   const target=a.matches('.kFault,.kClear')?'map':'detail'
+   if(a.hash===location.hash){e.preventDefault();focusAtlasTarget(target)}
+   else atlasTarget=target
+  }else if(a.matches('.mapPoint,[data-guide-link]')){
    if(a.hash===location.hash){e.preventDefault();revealStop()}
    else pendingStop=a.hash
   }else if(a.hash===location.hash)window.scrollTo(0,0)

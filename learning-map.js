@@ -59,14 +59,14 @@ function routeBoard(path,short,active){
 }
 function mapToolbar(count,total){
  return `<div class="atlasMenu"><div class="atlasProgress"><label for="courseProgress">${count===total?'路线已完成':'学习进度'}</label><progress id="courseProgress" value="${count}" max="${total}"></progress><span>${count} / ${total} 课</span></div>
- <div class="atlasActions"><button data-act="map-index">${icon('list',17)}课程总览</button><button data-act="poster">${icon('download',17)}保存地图</button><button data-act="notes">${icon('note',16)}学习笔记</button></div></div>`
+ <div class="atlasActions"><button data-act="map-index">${icon('list',17)}课程总览</button><button data-act="poster">${icon('download',17)}导出课表</button><button data-act="notes">${icon('note',16)}学习笔记</button></div></div>`
 }
 function guideStart(){
  const routes=[
   ['5 小时','第一次接触，先跑通一个小项目','从推块任务开始，走完 5 课，比较固定计划和模型决策。','#fast/1',1],
-  ['24 小时','系统转岗，准备一份作品','从目标岗位倒推要补的技能，完成仿真、模型接入和评测。','#home/1',0],
-  ['5 小时','会做 Agent，想接上机器人','从阶段 03 开始，练习工具约束、过期观测和停止条件。','#home/3',2],
-  ['3 小时','已有实验，准备社招面试','从阶段 06 开始，把一条失败轨迹整理成能复现的项目。','#home/6',5]
+  ['24 小时','系统转岗，准备一份作品','从目标岗位倒推要补的技能，完成仿真、模型接入和评测。','#courses/1',0],
+  ['5 小时','会做 Agent，想接上机器人','从阶段 03 开始，练习工具约束、过期观测和停止条件。','#courses/3',2],
+  ['3 小时','已有实验，准备社招面试','从阶段 06 开始，把一条失败轨迹整理成能复现的项目。','#courses/6',5]
  ]
  const tour=[
   ['行业观察','看一段机器人演示','先读 GPT-Ada 案例，分清视频里的成功动作和评测结果。','#industry','chart'],
@@ -140,7 +140,7 @@ async function saveLearningMap(path,short){
  box(52,54,10,33,5,'#ee5c1c')
  label('具身研习所',80,81,29,680,hot)
  label(name+'   /   '+(short?'5':'24')+' 小时',1026,81,29,570,dim,400,'right')
- label('具身智能学习地图',50,160,63,760)
+ label('具身研习所 · 课程目录',50,160,63,760)
  label(short?'从一个推块任务出发，让模型根据反馈改计划。':'从选准岗位到复现项目，用一份作品准备具身算法面试。',54,218,29,500,dim,789)
  label(`已完成 ${checked} / ${all.length} 课`,1026,217,26,630,checked===all.length?mint:hot,190,'right')
  box(133,top+83,7,(path.length-1)*stride,3,'#bbcadc')
@@ -172,10 +172,10 @@ async function saveLearningMap(path,short){
   if(!short)label(fieldExercise[i][1]+'  ·  '+s.desc,275,y+237,24,500,dim,720)
  })
  label(short?'完成后，在完整路线中继续补齐动作模型和评测。':'第一次来？先上第 1 课，花 30 分钟拆解机器人的决策。',54,height-83,28,600,ink,960)
- label('phenixzhang.github.io/embodied-ai-lab/'+(short?'#fast':'#home'),54,height-35,25,530,dim)
+ label('phenixzhang.github.io/embodied-ai-lab/'+(short?'#fast':'#courses'),54,height-35,25,530,dim)
  const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
  if(!file)throw new Error('Map export failed')
  const link=document.createElement('a')
- link.href=URL.createObjectURL(file);link.download='具身智能学习地图-'+name+'.png'
+ link.href=URL.createObjectURL(file);link.download='具身研习所课程目录-'+name+'.png'
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }

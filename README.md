@@ -1,8 +1,14 @@
 # 具身研习所
 
-[打开学习地图](https://phenixzhang.github.io/embodied-ai-lab/) · [5 小时上手](https://phenixzhang.github.io/embodied-ai-lab/#fast) · [学习工具](https://phenixzhang.github.io/embodied-ai-lab/#tools) · [资料库](https://phenixzhang.github.io/embodied-ai-lab/#library)
+[打开算法地图](https://phenixzhang.github.io/embodied-ai-lab/) · [5 小时上手](https://phenixzhang.github.io/embodied-ai-lab/#fast) · [学习工具](https://phenixzhang.github.io/embodied-ai-lab/#tools) · [资料库](https://phenixzhang.github.io/embodied-ai-lab/#library)
 
-给有大模型、多模态或 Agent 经验的工程师准备的中文学习路线。通过 18 节课，练习让模型根据观测做决策，并在物理环境中验证结果。
+围绕机器人操作的算法知识地图，按感知与数据、策略学习、规划与控制、部署与评测四个方向组织 12 个主题。每个主题都有关键公式、可调算例、NumPy 代码、对照实验和原始资料。网页直接计算示例，不在浏览器里训练策略。
+
+- [同一段动作，三种动作头各学什么？](https://phenixzhang.github.io/embodied-ai-lab/#home/vla) 切换流匹配、扩散和动作 Token，调整参数后可复制或下载对应的 Python 代码。
+- [离线变好，闭环退步](https://phenixzhang.github.io/embodied-ai-lab/#home/eval/drop) 对齐初态，检查轨迹分布，再看离线强化学习的优势权重。
+- [动作块衔接抖动](https://phenixzhang.github.io/embodied-ai-lab/#home/timing/jitter) 排查队列耗尽、动作生成和轨迹跟踪。
+
+「保存全图」导出四个方向和五条排查路径。「记录当前实验」将参数、结果和对照设计存入当前浏览器的课程笔记。
 
 ## GPT-Ada 专题
 
@@ -14,11 +20,11 @@
 
 解压 [CPU 实验包](rail-lab.zip) 后，在实验目录运行 `python3 check_runtime.py --download` 即可复算开源数据。按包内 README 安装 MuJoCo 后，运行 `python refresh_target.py` 和 `python refresh_target.py --move-after 3` 可重跑两轮观察实验。实验没有调用 GPT-Ada 或真实机器人。
 
-## 从哪里开始
+## 课程归档
 
-在[互动学习地图](https://phenixzhang.github.io/embodied-ai-lab/#home)中点击站点，查看本阶段的课程、动手任务与验收示例。打开「我该从哪开始？」可按目标选课，切换到「网站怎么用」可查看四个学习入口。
+在[原课程目录](https://phenixzhang.github.io/embodied-ai-lab/#courses)中点击站点，查看本阶段的课程、动手任务与验收示例。打开「我该从哪开始？」可按目标选课，切换到「网站怎么用」可查看四个学习入口。
 
-「课程总览」列出当前路线的全部课程。「保存地图」会下载带时长、交付物和当前进度的 PNG 长图，不包含笔记。完成一课后，在课末点「标记完成」。两条路线共用课程记录。
+「课程总览」列出当前路线的全部课程。「导出课表」会下载带时长、交付物和当前进度的 PNG 长图，不包含笔记。完成一课后，在课末点「标记完成」。两条路线共用课程记录。
 
 - 刚接触具身智能，可以先走 5 小时路线，完成任务拆解、行业判断、岗位对照、仿真和模型接入。
 - 准备转岗面试，可以按 24 小时路线走完六个阶段。每个阶段都有示例与验收标准，最终整理出项目仓库和面试讲稿。
